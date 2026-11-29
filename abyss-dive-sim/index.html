@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ABYSS — Deep Ocean Visual & Acoustic Simulator</title>
-    <script type="module" crossorigin src="./assets/index-liEeUVSx.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/vendor-three-Dz8M8E1f.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-qE_vWhKq.css">
+    <script type="module" crossorigin src="./assets/index-DsBmTBdd.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-three-jrekGtm7.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DcRnOWI_.css">
   </head>
   <body>
     <div id="canvas-root"></div>
@@ -28,13 +28,24 @@
           <div class="zone-fauna" id="zone-fauna">생태·환경: 대양 파랑 · 원거리 연구선 · 대기 산란</div>
         </div>
 
-        <div class="top-controls">
-          <button id="btn-audio" class="btn btn-primary" type="button">
-            사운드스케이프 시작
-          </button>
-          <button id="btn-autodive" class="btn" type="button">
-            자동 잠수
-          </button>
+        <div class="top-controls-wrap">
+          <div class="top-controls">
+            <button id="btn-audio" class="btn btn-primary" type="button">
+              사운드스케이프 시작
+            </button>
+            <button id="btn-autodive" class="btn" type="button">
+              자동 잠수
+            </button>
+            <button id="btn-sonar-ping" class="btn btn-sonar" type="button">
+              소나 핑 [P]
+            </button>
+          </div>
+          <div class="viz-toggles" role="group" aria-label="음향 시각화 표시 설정">
+            <span class="viz-label">음향 시각화</span>
+            <button id="tog-spec" class="viz-chip active" type="button">스펙트로그램</button>
+            <button id="tog-waves" class="viz-chip active" type="button">3D 음파</button>
+            <button id="tog-bearing" class="viz-chip active" type="button">방위 링</button>
+          </div>
         </div>
       </header>
 
@@ -106,6 +117,23 @@
             </div>
           </div>
         </div>
+
+        <div class="panel" id="panel-spectrogram">
+          <div class="panel-header-row">
+            <div class="panel-title">하이드로폰 LOFAR · 20Hz–8kHz</div>
+            <span class="chip" id="val-rms-db">-∞ dB</span>
+          </div>
+          <canvas id="spec-canvas" width="310" height="94"></canvas>
+          <canvas id="wave-canvas" width="310" height="32"></canvas>
+        </div>
+      </aside>
+
+      <aside class="hud-bearing" id="panel-bearing">
+        <div class="bearing-header">
+          <span>360° 소나 방위</span>
+          <span class="chip" id="val-heading">000°</span>
+        </div>
+        <canvas id="bearing-canvas" width="164" height="164"></canvas>
       </aside>
 
       <aside class="hud-right">
@@ -137,6 +165,7 @@
           <span><kbd>Wheel</kbd> 또는 <kbd>W</kbd>/<kbd>S</kbd> 잠수/부상</span>
           <span><kbd>Drag</kbd> 시점 회전</span>
           <span><kbd>L</kbd> 서치라이트</span>
+          <span><kbd>P</kbd> 소나 핑</span>
           <span><kbd>Space</kbd> 자동 잠수</span>
         </div>
         <div class="status-line" id="status-line">초기화 중...</div>
