@@ -4,13 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ABYSS — Deep Ocean Visual & Acoustic Simulator</title>
-    <script type="module" crossorigin src="./assets/index-RS6sxhaV.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/vendor-three-D3L7X6T1.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-D1WfJKks.css">
+    <script type="module" crossorigin src="./assets/index-BugJzsbV.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-three-56cLf-1N.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-qE_vWhKq.css">
   </head>
   <body>
     <div id="canvas-root"></div>
     <div id="pressure-vignette"></div>
+    <div id="waterline-fx"></div>
 
     <div id="hud">
       <header class="hud-top">
@@ -22,9 +23,9 @@
         </div>
 
         <div class="zone-readout">
-          <div class="zone-name" id="zone-name">표해수층 · Epipelagic Zone</div>
-          <div class="zone-sub" id="zone-desc">태양광이 풍부하고 파도와 기포가 지배하는 해수면 근처</div>
-          <div class="zone-fauna" id="zone-fauna">관측 생물: 정어리 어군 (GPU Boids 512)</div>
+          <div class="zone-name" id="zone-name">해수면 상공 · Marine Atmosphere</div>
+          <div class="zone-sub" id="zone-desc">파랑과 태양 반사, 원거리 연구선이 펼쳐지는 해수면 위 — 스크롤하여 잠수하세요</div>
+          <div class="zone-fauna" id="zone-fauna">생태·환경: 대양 파랑 · 원거리 연구선 · 대기 산란</div>
         </div>
 
         <div class="top-controls">
@@ -110,7 +111,8 @@
       <aside class="hud-right">
         <div class="depth-rail">
           <div class="depth-ticks">
-            <button type="button" data-depth="2">0m · 해수면</button>
+            <button type="button" data-depth="-3.4">+3m · 해수면 상공</button>
+            <button type="button" data-depth="12">12m · 표층 수중</button>
             <button type="button" data-depth="80">80m · 유광층</button>
             <button type="button" data-depth="350">350m · 수온약층</button>
             <button type="button" data-depth="1000">1000m · SOFAR</button>
@@ -124,8 +126,8 @@
             min="0"
             max="1000"
             step="1"
-            value="40"
-            aria-label="수심 조절 (로그 스케일)"
+            value="64"
+            aria-label="수심 조절 (해수면 상공 ~ 초심해)"
           />
         </div>
       </aside>
