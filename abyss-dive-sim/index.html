@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ABYSS — Deep Ocean Visual & Acoustic Simulator</title>
+    <script type="module" crossorigin src="./assets/index-C3pPz1O2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D1WfJKks.css">
+  </head>
+  <body>
+    <div id="canvas-root"></div>
+    <div id="pressure-vignette"></div>
+
+    <div id="hud">
+      <header class="hud-top">
+        <div class="brand">
+          <span class="dot"></span>
+          <h1>ABYSS</h1>
+          <span class="badge" id="renderer-badge">WebGPU</span>
+          <span class="badge badge-subtle" id="sab-badge">SAB</span>
+        </div>
+
+        <div class="zone-readout">
+          <div class="zone-name" id="zone-name">표해수층 · Epipelagic Zone</div>
+          <div class="zone-sub" id="zone-desc">태양광이 풍부하고 파도와 기포가 지배하는 해수면 근처</div>
+          <div class="zone-fauna" id="zone-fauna">관측 생물: 정어리 어군 (GPU Boids 512)</div>
+        </div>
+
+        <div class="top-controls">
+          <button id="btn-audio" class="btn btn-primary" type="button">
+            사운드스케이프 시작
+          </button>
+          <button id="btn-autodive" class="btn" type="button">
+            자동 잠수
+          </button>
+        </div>
+      </header>
+
+      <aside class="hud-left">
+        <div class="panel">
+          <div class="panel-title">해양 물리 상태 (Ocean State)</div>
+          <div class="metrics-grid">
+            <div class="metric">
+              <span class="label">수심 (Depth)</span>
+              <span class="value" id="val-depth">10.0 m</span>
+            </div>
+            <div class="metric">
+              <span class="label">수압 (Pressure)</span>
+              <span class="value" id="val-pressure">2.0 atm</span>
+            </div>
+            <div class="metric">
+              <span class="label">수온 (Temp)</span>
+              <span class="value" id="val-temp">21.5 °C</span>
+            </div>
+            <div class="metric">
+              <span class="label">음속 (SSP c)</span>
+              <span class="value accent" id="val-ssp">1526.4 m/s</span>
+            </div>
+            <div class="metric">
+              <span class="label">염분 (Salinity)</span>
+              <span class="value" id="val-salinity">35.0 PSU</span>
+            </div>
+            <div class="metric">
+              <span class="label">음향 구간</span>
+              <span class="value" id="val-acoustic-zone">Mixed Layer</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header-row">
+            <div class="panel-title">SSP 음선 추적 · 12 km</div>
+            <span class="chip" id="val-ray-ms">0.3 ms</span>
+          </div>
+          <div class="preset-bar" role="group" aria-label="SSP 해양 프로파일">
+            <button type="button" class="preset-btn active" data-preset="0">중위도</button>
+            <button type="button" class="preset-btn" data-preset="1">강한 수온약층</button>
+            <button type="button" class="preset-btn" data-preset="2">극지 덕트</button>
+          </div>
+          <div class="acoustic-viz-grid">
+            <canvas id="ssp-canvas" width="92" height="176"></canvas>
+            <canvas id="ray-canvas" width="210" height="176"></canvas>
+          </div>
+          <div class="ssp-legend">
+            <span class="legend-trapped">● 덕트/굴절</span>
+            <span class="legend-surf">● 수면반사</span>
+            <span class="legend-bot">● 해저반사</span>
+          </div>
+          <div class="channel-bars">
+            <div class="ch-row">
+              <span>표층 선박</span>
+              <div class="bar-track"><div class="bar-fill bar-ship" id="bar-ship"></div></div>
+              <span class="ch-num" id="val-ship-g">0%</span>
+            </div>
+            <div class="ch-row">
+              <span>SOFAR 고래</span>
+              <div class="bar-track"><div class="bar-fill bar-whale" id="bar-whale"></div></div>
+              <span class="ch-num" id="val-whale-g">0%</span>
+            </div>
+            <div class="ch-row">
+              <span>심해 열수구</span>
+              <div class="bar-track"><div class="bar-fill bar-vent" id="bar-vent"></div></div>
+              <span class="ch-num" id="val-vent-g">0%</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <aside class="hud-right">
+        <div class="depth-rail">
+          <div class="depth-ticks">
+            <button type="button" data-depth="2">0m · 해수면</button>
+            <button type="button" data-depth="80">80m · 유광층</button>
+            <button type="button" data-depth="350">350m · 수온약층</button>
+            <button type="button" data-depth="1000">1000m · SOFAR</button>
+            <button type="button" data-depth="3000">3000m · 점심해</button>
+            <button type="button" data-depth="5500">5500m · 심해평원</button>
+            <button type="button" data-depth="10500">10500m · 해구</button>
+          </div>
+          <input
+            id="depth-slider"
+            type="range"
+            min="0"
+            max="1000"
+            step="1"
+            value="40"
+            aria-label="수심 조절 (로그 스케일)"
+          />
+        </div>
+      </aside>
+
+      <footer class="hud-bottom">
+        <div class="controls-hint">
+          <span><kbd>Wheel</kbd> 또는 <kbd>W</kbd>/<kbd>S</kbd> 잠수/부상</span>
+          <span><kbd>Drag</kbd> 시점 회전</span>
+          <span><kbd>L</kbd> 서치라이트</span>
+          <span><kbd>Space</kbd> 자동 잠수</span>
+        </div>
+        <div class="status-line" id="status-line">초기화 중...</div>
+      </footer>
+    </div>
+
+  </body>
+</html>
