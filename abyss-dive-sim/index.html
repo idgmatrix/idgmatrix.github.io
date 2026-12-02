@@ -9,9 +9,56 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2303101d' stroke='%234ee2ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%237cffcb' stroke-opacity='0.55' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%234ee2ff'/%3E%3C/svg%3E"
     />
     <title>ABYSS — Deep Ocean Visual & Acoustic Simulator</title>
-    <script type="module" crossorigin src="./assets/index-ByqiJRp0.js"></script>
+    <script>
+      (function () {
+        if (typeof window === 'undefined') return;
+        const RELOAD_KEY = 'abyss-coi-reloaded';
+        if (window.crossOriginIsolated) {
+          try {
+            window.sessionStorage.removeItem(RELOAD_KEY);
+          } catch (_) {}
+          return;
+        }
+        if (!window.isSecureContext || !('serviceWorker' in navigator)) return;
+
+        let reloading = false;
+        const reloadOnce = () => {
+          if (reloading) return;
+          try {
+            if (window.sessionStorage.getItem(RELOAD_KEY) === '1') return;
+            window.sessionStorage.setItem(RELOAD_KEY, '1');
+          } catch (_) {
+            return;
+          }
+          reloading = true;
+          window.location.reload();
+        };
+
+        navigator.serviceWorker.addEventListener('controllerchange', reloadOnce, { once: true });
+        navigator.serviceWorker
+          .register('./coi-serviceworker.js', { updateViaCache: 'none' })
+          .then((reg) => {
+            if (navigator.serviceWorker.controller) {
+              reloadOnce();
+              return;
+            }
+            const worker = reg.installing || reg.waiting;
+            if (worker) {
+              worker.addEventListener('statechange', () => {
+                if (worker.state === 'activated') reloadOnce();
+              });
+            } else if (reg.active) {
+              reloadOnce();
+            }
+          })
+          .catch((err) => {
+            console.warn('[ABYSS COI] Service Worker registration failed:', err);
+          });
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-BV64XaKY.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-three-CWmCSP0j.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-tVA11clF.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-D16Ro6XZ.css">
   </head>
   <body>
     <div id="canvas-root"></div>
