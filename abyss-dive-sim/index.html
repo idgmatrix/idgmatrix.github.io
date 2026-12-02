@@ -9,9 +9,9 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2303101d' stroke='%234ee2ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%237cffcb' stroke-opacity='0.55' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%234ee2ff'/%3E%3C/svg%3E"
     />
     <title>ABYSS — Deep Ocean Visual & Acoustic Simulator</title>
-    <script type="module" crossorigin src="./assets/index-BSYhPrCD.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/vendor-three-COYc7EBL.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-bpWfBObk.css">
+    <script type="module" crossorigin src="./assets/index-BVNffJrq.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-three-CWmCSP0j.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-C5TsBVHo.css">
   </head>
   <body>
     <div id="canvas-root"></div>
@@ -43,6 +43,17 @@
         <span id="stream-pct" class="stream-pct">0%</span>
       </div>
       <progress id="stream-progress" class="abyss-progress abyss-progress-sm" max="100" value="0"></progress>
+    </div>
+
+    <!-- Minimal floating restore bar shown only in Cinematic HUD-free mode [H] -->
+    <div id="cinematic-restore-bar" class="cinematic-restore-bar" aria-label="시네마틱 뷰 제어">
+      <span id="cinematic-info" class="cinematic-info">+3.4m · 자유 시점</span>
+      <button id="btn-cinematic-next" class="btn btn-compact" type="button" title="다음 피사체로 카메라 포커스 전환 [F]">
+        다음 피사체 [F]
+      </button>
+      <button id="btn-cinematic-exit" class="btn btn-primary btn-compact" type="button" title="HUD 복원 [H]">
+        HUD 표시 [H]
+      </button>
     </div>
 
     <div id="hud">
@@ -86,10 +97,23 @@
           </div>
         </div>
 
-        <div class="zone-readout">
-          <div class="zone-name" id="zone-name">해수면 상공 · Marine Atmosphere</div>
-          <div class="zone-sub" id="zone-desc">파랑과 태양 반사, 원거리 연구선이 펼쳐지는 해수면 위 — 스크롤하여 잠수하세요</div>
-          <div class="zone-fauna" id="zone-fauna">생태·환경: 대양 파랑 · 원거리 연구선 · 대기 산란</div>
+        <div class="hud-center-stack">
+          <div class="zone-readout">
+            <div class="zone-name" id="zone-name">해수면 상공 · Marine Atmosphere</div>
+            <div class="zone-sub" id="zone-desc">파랑과 태양 반사, 원거리 연구선이 펼쳐지는 해수면 위 — 스크롤하여 잠수하세요</div>
+            <div class="zone-fauna" id="zone-fauna">생태·환경: 대양 파랑 · 원거리 연구선 · 대기 산란</div>
+          </div>
+          <div class="viz-toggles focus-bar" role="group" aria-label="피사체 포커스 및 시네마틱 뷰">
+            <span class="viz-label">포커스</span>
+            <button class="viz-chip focus-target-btn" data-focus="vessel" type="button">연구선</button>
+            <button class="viz-chip focus-target-btn" data-focus="jellyfish" type="button">해파리</button>
+            <button class="viz-chip focus-target-btn" data-focus="whale" type="button">고래</button>
+            <button class="viz-chip focus-target-btn" data-focus="anglerfish" type="button">아귀</button>
+            <button class="viz-chip focus-target-btn" data-focus="vents" type="button">열수구</button>
+            <button id="btn-cinematic" class="viz-chip cinematic-chip" type="button" title="HUD 숨김 시네마틱 뷰 [H]">
+              시네마틱 [H]
+            </button>
+          </div>
         </div>
 
         <div class="top-controls-wrap" id="top-controls-wrap">
@@ -129,10 +153,11 @@
             <button class="viz-chip sonar-mode-btn sonar-wolf" data-sonar="wolfcall" type="button">울프콜</button>
           </div>
           <div class="viz-toggles" role="group" aria-label="음향 시각화 표시 설정">
-            <span class="viz-label">음향 시각화</span>
+            <span class="viz-label">시각화</span>
             <button id="tog-spec" class="viz-chip active" type="button">스펙트로그램</button>
             <button id="tog-waves" class="viz-chip active" type="button">3D 음파</button>
             <button id="tog-bearing" class="viz-chip active" type="button">방위 링</button>
+            <button id="tog-bloom" class="viz-chip active" type="button">블룸</button>
           </div>
           <div class="viz-toggles theme-bar" role="group" aria-label="UI 테마 선택">
             <span class="viz-label">UI 테마</span>
@@ -263,11 +288,13 @@
 
       <footer class="hud-bottom">
         <div class="controls-hint">
-          <span><kbd>Wheel</kbd> 또는 <kbd>W</kbd>/<kbd>S</kbd> 잠수/부상</span>
-          <span><kbd>Drag</kbd> 시점 회전</span>
+          <span><kbd>Wheel</kbd>/<kbd>W</kbd><kbd>S</kbd> 잠수</span>
+          <span><kbd>Drag</kbd> 시점</span>
           <span><kbd>L</kbd> 서치라이트</span>
           <span><kbd>P</kbd> 소나 핑</span>
-          <span><kbd>Space</kbd> 자동 잠수</span>
+          <span><kbd>1</kbd>–<kbd>5</kbd> 포커스</span>
+          <span><kbd>H</kbd> 시네마틱</span>
+          <span><kbd>Space</kbd> 자동잠수</span>
         </div>
         <div class="status-line" id="status-line">초기화 중...</div>
       </footer>
