@@ -2,29 +2,88 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link
       rel="icon"
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2303101d' stroke='%234ee2ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%237cffcb' stroke-opacity='0.55' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%234ee2ff'/%3E%3C/svg%3E"
     />
     <title>ABYSS — Deep Ocean Visual & Acoustic Simulator</title>
-    <script type="module" crossorigin src="./assets/index-6hok8GFV.js"></script>
+    <script type="module" crossorigin src="./assets/index-BSYhPrCD.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-three-COYc7EBL.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DS34A_4s.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-bpWfBObk.css">
   </head>
   <body>
     <div id="canvas-root"></div>
     <div id="pressure-vignette"></div>
     <div id="waterline-fx"></div>
 
+    <!-- Initial Boot Splash Overlay (dismisses as soon as WASM + WebGPU + first frame are ready) -->
+    <div id="boot-loader" class="boot-loader" role="status" aria-live="polite">
+      <div class="boot-card">
+        <div class="boot-sonar-ring" aria-hidden="true">
+          <span class="boot-sonar-pulse"></span>
+          <span class="boot-sonar-core"></span>
+        </div>
+        <div class="boot-title">ABYSS</div>
+        <div class="boot-subtitle">DEEP OCEAN VISUAL &amp; ACOUSTIC SIMULATOR</div>
+        <label id="boot-stage-label" class="boot-stage" for="boot-progress">
+          Rust WASM 음향 엔진 초기화 중...
+        </label>
+        <progress id="boot-progress" class="abyss-progress" max="100" value="12"></progress>
+        <div class="boot-meta" id="boot-meta">12% · 엔진 부트스트랩</div>
+      </div>
+    </div>
+
+    <!-- Non-blocking Background 3D Asset Streaming Pill -->
+    <div id="asset-stream-pill" class="asset-stream-pill is-hidden" role="status" aria-live="polite" hidden>
+      <div class="stream-pill-top">
+        <span class="stream-dot" aria-hidden="true"></span>
+        <label id="stream-label" class="stream-label" for="stream-progress">3D 에셋 스트리밍 중...</label>
+        <span id="stream-pct" class="stream-pct">0%</span>
+      </div>
+      <progress id="stream-progress" class="abyss-progress abyss-progress-sm" max="100" value="0"></progress>
+    </div>
+
     <div id="hud">
+      <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+
       <header class="hud-top">
-        <div class="brand">
-          <span class="dot"></span>
-          <h1>ABYSS</h1>
-          <span class="badge" id="renderer-badge">WebGPU</span>
-          <span class="badge badge-subtle" id="sab-badge">SAB</span>
+        <div class="hud-top-row-main">
+          <div class="brand">
+            <span class="dot"></span>
+            <h1>ABYSS</h1>
+            <span class="badge" id="renderer-badge">WebGPU</span>
+            <span class="badge badge-subtle" id="sab-badge">SAB</span>
+            <span class="badge badge-mobile-depth" id="mobile-depth-badge">+3.4m</span>
+          </div>
+
+          <div class="mobile-quick-actions">
+            <button id="btn-mobile-audio" class="btn btn-primary btn-compact" type="button" aria-label="사운드스케이프 토글">
+              음향
+            </button>
+            <button id="btn-mobile-ping" class="btn btn-sonar btn-compact" type="button" aria-label="능동 소나 핑">
+              핑
+            </button>
+            <button
+              id="btn-mobile-drawer"
+              class="btn btn-compact"
+              type="button"
+              aria-expanded="false"
+              aria-controls="hud-drawer-panels"
+            >
+              계기
+            </button>
+            <button
+              id="btn-mobile-controls"
+              class="btn btn-compact"
+              type="button"
+              aria-expanded="false"
+              aria-controls="top-controls-wrap"
+            >
+              설정
+            </button>
+          </div>
         </div>
 
         <div class="zone-readout">
@@ -33,7 +92,13 @@
           <div class="zone-fauna" id="zone-fauna">생태·환경: 대양 파랑 · 원거리 연구선 · 대기 산란</div>
         </div>
 
-        <div class="top-controls-wrap">
+        <div class="top-controls-wrap" id="top-controls-wrap">
+          <div class="mobile-drawer-header">
+            <span class="mobile-drawer-title">ABYSS 계기판 · 제어</span>
+            <button id="btn-mobile-drawer-close" class="btn btn-compact" type="button" aria-label="계기판 닫기">
+              닫기
+            </button>
+          </div>
           <div class="top-controls">
             <button id="btn-audio" class="btn btn-primary" type="button">
               사운드스케이프 시작
@@ -78,7 +143,13 @@
         </div>
       </header>
 
-      <aside class="hud-left">
+      <aside class="hud-left" id="hud-drawer-panels">
+        <div class="mobile-drawer-header">
+          <span class="mobile-drawer-title">ABYSS 계기판 · 음향</span>
+          <button id="btn-mobile-instruments-close" class="btn btn-compact" type="button" aria-label="계기판 닫기">
+            닫기
+          </button>
+        </div>
         <div class="panel">
           <div class="panel-title">해양 물리 상태 (Ocean State)</div>
           <div class="metrics-grid">
@@ -168,7 +239,7 @@
 
       <aside class="hud-right">
         <div class="depth-rail">
-          <div class="depth-ticks">
+          <div class="depth-ticks" role="region" aria-label="수심 프리셋 선택" tabindex="0">
             <button type="button" data-depth="-3.4">+3m · 해수면 상공</button>
             <button type="button" data-depth="12">12m · 표층 수중</button>
             <button type="button" data-depth="80">80m · 유광층</button>
