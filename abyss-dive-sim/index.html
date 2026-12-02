@@ -9,9 +9,9 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2303101d' stroke='%234ee2ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%237cffcb' stroke-opacity='0.55' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%234ee2ff'/%3E%3C/svg%3E"
     />
     <title>ABYSS — Deep Ocean Visual & Acoustic Simulator</title>
-    <script type="module" crossorigin src="./assets/index-BVNffJrq.js"></script>
+    <script type="module" crossorigin src="./assets/index-ByqiJRp0.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-three-CWmCSP0j.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-C5TsBVHo.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-tVA11clF.css">
   </head>
   <body>
     <div id="canvas-root"></div>
@@ -44,6 +44,23 @@
       </div>
       <progress id="stream-progress" class="abyss-progress abyss-progress-sm" max="100" value="0"></progress>
     </div>
+
+    <!-- Floating Documentary Guided Tour Subtitle Card (stays visible even in Cinematic mode!) -->
+    <section id="tour-caption-card" class="tour-caption-card" aria-live="polite" hidden>
+      <div class="tour-caption-top">
+        <span id="tour-chapter-badge" class="tour-chapter-badge">CH 1/7 · 해수면 상공</span>
+        <div class="tour-caption-actions">
+          <button id="btn-tour-prev" class="btn btn-compact" type="button" title="이전 챕터">◀</button>
+          <button id="btn-tour-next" class="btn btn-compact" type="button" title="다음 챕터">▶</button>
+          <button id="btn-tour-stop" class="btn btn-compact" type="button" title="가이드 투어 종료 [G]">종료</button>
+        </div>
+      </div>
+      <div id="tour-chapter-title" class="tour-chapter-title">대양 거스트너 파랑과 해양 연구선</div>
+      <p id="tour-chapter-text" class="tour-chapter-text"></p>
+      <div class="tour-progress-track" aria-hidden="true">
+        <div id="tour-progress-fill" class="tour-progress-fill"></div>
+      </div>
+    </section>
 
     <!-- Minimal floating restore bar shown only in Cinematic HUD-free mode [H] -->
     <div id="cinematic-restore-bar" class="cinematic-restore-bar" aria-label="시네마틱 뷰 제어">
@@ -111,7 +128,7 @@
             <button class="viz-chip focus-target-btn" data-focus="anglerfish" type="button">아귀</button>
             <button class="viz-chip focus-target-btn" data-focus="vents" type="button">열수구</button>
             <button id="btn-cinematic" class="viz-chip cinematic-chip" type="button" title="HUD 숨김 시네마틱 뷰 [H]">
-              시네마틱 [H]
+              시네마틱<span class="chip-kbd"> [H]</span>
             </button>
           </div>
         </div>
@@ -125,10 +142,13 @@
           </div>
           <div class="top-controls">
             <button id="btn-audio" class="btn btn-primary" type="button">
-              사운드스케이프 시작
+              사운드 시작
             </button>
             <button id="btn-autodive" class="btn" type="button">
               자동 잠수
+            </button>
+            <button id="btn-guided-tour" class="btn" type="button" title="수심대별 자동 카메라 패닝 및 과학 해설 투어 [G]">
+              투어 [G]
             </button>
             <button id="btn-sonar-ping" class="btn btn-sonar" type="button">
               소나 핑 [P]
@@ -207,13 +227,29 @@
 
         <div class="panel">
           <div class="panel-header-row">
-            <div class="panel-title">SSP 음선 추적 · 12 km</div>
+            <div class="panel-title">SSP 음선 추적 · <span id="val-ray-range-title">12.0 km</span></div>
             <span class="chip" id="val-ray-ms">0.3 ms</span>
           </div>
           <div class="preset-bar" role="group" aria-label="SSP 해양 프로파일">
             <button type="button" class="preset-btn active" data-preset="0">중위도</button>
             <button type="button" class="preset-btn" data-preset="1">강한 수온약층</button>
             <button type="button" class="preset-btn" data-preset="2">극지 덕트</button>
+          </div>
+          <div class="ray-controls" role="group" aria-label="음선 추적 음원 거리 및 주파수 조절">
+            <label class="ray-slider-row" for="slider-ray-range">
+              <span class="ray-slider-head">
+                <span>음원 거리</span>
+                <strong id="val-ray-range">12.0 km</strong>
+              </span>
+              <input id="slider-ray-range" type="range" min="2" max="25" step="0.5" value="12" />
+            </label>
+            <label class="ray-slider-row" for="slider-ray-freq">
+              <span class="ray-slider-head">
+                <span>주파수</span>
+                <strong id="val-ray-freq">2.0 kHz · 0.14 dB/km</strong>
+              </span>
+              <input id="slider-ray-freq" type="range" min="0" max="1000" step="5" value="696" />
+            </label>
           </div>
           <div class="acoustic-viz-grid">
             <canvas id="ssp-canvas" width="92" height="176"></canvas>
@@ -293,12 +329,13 @@
           <span><kbd>L</kbd> 서치라이트</span>
           <span><kbd>P</kbd> 소나 핑</span>
           <span><kbd>1</kbd>–<kbd>5</kbd> 포커스</span>
+          <span><kbd>G</kbd> 투어</span>
           <span><kbd>H</kbd> 시네마틱</span>
           <span><kbd>Space</kbd> 자동잠수</span>
         </div>
         <div class="status-line" id="status-line">초기화 중...</div>
       </footer>
     </div>
-
+
   </body>
 </html>
