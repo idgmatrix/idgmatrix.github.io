@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="dolBg" cx="55%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#0c4452"/>
+      <stop offset="60%" stop-color="#051c26"/>
+      <stop offset="100%" stop-color="#02090f"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#dolBg)"/>
+  <!-- Echolocation sonar arcs -->
+  <g fill="none" stroke="#4dfaff" stroke-linecap="round">
+    <path d="M565,180 A55,55 0 0,1 565,245" stroke-opacity="0.65" stroke-width="2.4"/>
+    <path d="M595,162 A85,85 0 0,1 595,263" stroke-opacity="0.42" stroke-width="2.0"/>
+    <path d="M625,144 A118,118 0 0,1 625,281" stroke-opacity="0.25" stroke-width="1.6"/>
+  </g>
+  <!-- Lead Dolphin -->
+  <path d="M235,230 C295,192 385,175 460,192 C495,200 520,208 545,212 C522,223 498,225 470,227 C410,232 340,245 270,255 L220,275 L245,245 L205,235 Z" fill="#174d5c" stroke="#53e3f5" stroke-opacity="0.6" stroke-width="1.6"/>
+  <path d="M365,184 L388,142 L408,184 Z" fill="#144452" stroke="#53e3f5" stroke-opacity="0.5"/>
+  <!-- Wingman Dolphin -->
+  <path d="M120,305 C170,275 245,265 305,279 C334,286 355,294 374,296 C354,306 335,307 312,309 C262,313 205,323 148,330 L110,345 L130,320 L98,312 Z" fill="#0f3744" stroke="#3cc8dc" stroke-opacity="0.45" stroke-width="1.3"/>
+  <path d="M228,271 L246,238 L262,271 Z" fill="#0f3744" stroke="#3cc8dc" stroke-opacity="0.4"/>
+</svg>

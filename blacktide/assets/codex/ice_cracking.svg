@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="iceBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#134e63"/>
+      <stop offset="55%" stop-color="#061e2b"/>
+      <stop offset="100%" stop-color="#02080d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#iceBg)"/>
+  <!-- Submerged jagged ice keels -->
+  <polygon points="0,0 320,0 265,165 180,220 95,140 0,185" fill="#4aa6c4" fill-opacity="0.45" stroke="#9be7ff" stroke-opacity="0.55"/>
+  <polygon points="340,0 800,0 800,195 660,150 545,250 430,175 375,110" fill="#3a8ba8" fill-opacity="0.48" stroke="#9be7ff" stroke-opacity="0.55"/>
+  <!-- Pressure fracture crack + shock rings -->
+  <polyline points="330,20 352,92 318,158 345,222" fill="none" stroke="#e0f7ff" stroke-width="2.5" stroke-opacity="0.9"/>
+  <circle cx="342" cy="185" r="46" fill="none" stroke="#7dd3fc" stroke-opacity="0.5" stroke-width="1.8"/>
+  <circle cx="342" cy="185" r="88" fill="none" stroke="#7dd3fc" stroke-opacity="0.28" stroke-width="1.4"/>
+  <circle cx="342" cy="185" r="134" fill="none" stroke="#7dd3fc" stroke-opacity="0.14" stroke-width="1.1"/>
+</svg>

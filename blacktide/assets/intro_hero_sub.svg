@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="abyssBg" cx="54%" cy="34%" r="72%">
+      <stop offset="0%" stop-color="#0d3d47"/>
+      <stop offset="42%" stop-color="#061d26"/>
+      <stop offset="100%" stop-color="#02080d"/>
+    </radialGradient>
+    <linearGradient id="lightBeam1" x1="0%" y1="0%" x2="20%" y2="100%">
+      <stop offset="0%" stop-color="#39ffaa" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#07222b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="seamountGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#112933"/>
+      <stop offset="100%" stop-color="#03070b"/>
+    </linearGradient>
+    <linearGradient id="subBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a323e"/>
+      <stop offset="45%" stop-color="#0a161d"/>
+      <stop offset="100%" stop-color="#03070b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#abyssBg)"/>
+  <!-- Volumetric surface shafts -->
+  <polygon points="480,0 640,0 780,540 380,540" fill="url(#lightBeam1)"/>
+  <polygon points="660,0 790,0 950,480 570,480" fill="url(#lightBeam1)" opacity="0.65"/>
+  <!-- Concentric sonar wavefront rings -->
+  <g fill="none" stroke="#39ff7a" stroke-linecap="round">
+    <circle cx="670" cy="365" r="95" stroke-opacity="0.34" stroke-width="2.2"/>
+    <circle cx="670" cy="365" r="165" stroke-opacity="0.24" stroke-width="1.8"/>
+    <circle cx="670" cy="365" r="245" stroke-opacity="0.16" stroke-width="1.5"/>
+    <circle cx="670" cy="365" r="335" stroke-opacity="0.10" stroke-width="1.2"/>
+    <circle cx="670" cy="365" r="435" stroke-opacity="0.06" stroke-width="1.0"/>
+  </g>
+  <!-- Rugged basalt seamount ridge -->
+  <path d="M0,720 L140,610 L260,630 L410,415 L475,465 L560,565 L690,645 L890,680 L1280,720 Z" fill="url(#seamountGrad)"/>
+  <path d="M410,415 L445,480 L405,570 L325,650" stroke="#285d6b" stroke-opacity="0.35" stroke-width="2" fill="none"/>
+  <!-- Stealth SSN Submarine silhouette -->
+  <g transform="translate(495,305) rotate(-4)">
+    <path d="M60,55 C20,55 4,40 4,28 C4,15 24,4 65,4 L270,8 C312,10 342,19 362,28 C342,37 312,46 270,49 L60,55 Z" fill="url(#subBody)" stroke="#3de8a5" stroke-opacity="0.45" stroke-width="1.4"/>
+    <!-- Sail / Fairwater -->
+    <path d="M105,6 L112,-28 C114,-31 138,-31 142,-28 L149,5 Z" fill="#0d1d26" stroke="#3de8a5" stroke-opacity="0.38" stroke-width="1.2"/>
+    <line x1="123" y1="-29" x2="123" y2="-48" stroke="#45f5b0" stroke-opacity="0.55" stroke-width="1.8"/>
+    <line x1="131" y1="-29" x2="131" y2="-41" stroke="#45f5b0" stroke-opacity="0.4" stroke-width="1.4"/>
+    <!-- Stern & Pumpjet -->
+    <polygon points="338,14 352,-8 362,-8 355,19" fill="#0d1d26" stroke="#3de8a5" stroke-opacity="0.35"/>
+    <polygon points="338,42 352,63 362,63 355,37" fill="#0d1d26" stroke="#3de8a5" stroke-opacity="0.35"/>
+    <!-- Bow dome sonar glow -->
+    <ellipse cx="26" cy="28" rx="14" ry="12" fill="#39ff7a" opacity="0.22"/>
+  </g>
+</svg>

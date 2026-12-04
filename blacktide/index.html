@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-hull="virginia">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSN-X BLACKTIDE | Tactical Submarine Sonar Simulator</title>
+  <script type="module" crossorigin src="/blacktide/assets/index-BjCqj5I0.js"></script>
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-CzaRmlyE.css">
+</head>
+<body>
+  <!-- Overhead Submarine CIC Bulkhead Bar -->
+  <header class="tactical-bar">
+    <div class="bulkhead-left">
+      <div class="hull-plate">
+        <span class="hull-rivet"></span>
+        <span class="hull-identity">SSN-X BLACKTIDE</span>
+        <span class="hull-sub">AN/BQQ-X ACOUSTIC COMBAT SUITE</span>
+        <span class="hull-rivet"></span>
+      </div>
+
+      <!-- Quick Operational Theater Selector -->
+      <div class="hull-skin-bar" title="Select Real-World Submarine Operational Theater">
+        <span class="bar-caption">THEATER</span>
+        <select id="topTheaterSelect" class="ctrl-select" style="padding: 2px 6px; font-size: 10px; min-width: 145px;">
+          <option value="ulleung" selected>EAST SEA (ULLEUNG)</option>
+          <option value="giuk_gap">GIUK GAP (ICELAND)</option>
+          <option value="luzon_strait">LUZON STRAIT (BASHI)</option>
+        </select>
+      </div>
+
+      <!-- Quick Console Hull Finish Selector (4 Submarine Interiors) -->
+      <div class="hull-skin-bar" id="topHullBtns" title="Switch Submarine Console Metallic Hull Design">
+        <span class="bar-caption">CONSOLE</span>
+        <button data-hull-btn="virginia" class="hw-btn hw-btn-mini active">VIRGINIA</button>
+        <button data-hull-btn="los_angeles" class="hw-btn hw-btn-mini">688i STEEL</button>
+        <button data-hull-btn="akula" class="hw-btn hw-btn-mini">AKULA TEAL</button>
+        <button data-hull-btn="rig_for_red" class="hw-btn hw-btn-mini">RIG RED</button>
+      </div>
+
+      <!-- CRT Display Brightness Mode Toggle (CIC Low-Light vs Daylight/Office) -->
+      <div class="hull-skin-bar" title="Toggle All Sonar CRT Displays: CIC (Tactical Dark) / DAY (Bright Office)">
+        <button id="btnCrtBrightness" class="hw-btn hw-btn-mini" type="button">CRT: CIC</button>
+      </div>
+
+      <!-- Briefing / Global Atlas / Acoustic Codex Triggers -->
+      <div class="hull-skin-bar">
+        <button id="btnOpenIntro" class="hw-btn hw-btn-mini" type="button" title="Open Pre-Dive Briefing & Intro">BRIEF</button>
+        <button id="btnOpenAtlas" class="hw-btn hw-btn-mini" type="button" title="Open Global Ocean & Soundscape Atlas">ATLAS</button>
+        <button id="btnOpenCodex" class="hw-btn hw-btn-mini" type="button" title="Open Acoustic Discovery Codex">CODEX</button>
+      </div>
+    </div>
+
+    <div class="tactical-status">
+      <div class="view-mode-btns" id="viewModeBtns" title="Workspace Display Layout">
+        <span class="bar-caption">LAYOUT</span>
+        <button data-view="split" class="hw-btn hw-btn-mini active">SPLIT</button>
+        <button data-view="sonar" class="hw-btn hw-btn-mini">SONAR</button>
+        <button data-view="tactical" class="hw-btn hw-btn-mini">TMA MAP</button>
+      </div>
+
+      <div class="hud-readout-strip">
+        <div class="hud-cell">
+          <span class="hud-lbl">SIM</span>
+          <span id="hudTime" class="lcd-readout hud-val">00:00:00</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">DEPTH</span>
+          <span id="hudDepth" class="lcd-readout hud-val">120 m</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">HDG</span>
+          <span id="hudHeading" class="lcd-readout hud-val">000°</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">SPD</span>
+          <span id="hudSpeed" class="lcd-readout hud-val">4.0 kts</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-lbl">DUCT</span>
+          <span id="hudLayer" class="lcd-readout hud-val hud-layer">SOFAR CHANNEL</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Submarine CIC Rack Layout -->
+  <main class="app-container">
+    <!-- Left Workspace: Sonar CRT Scopes + Tactical TMA Plot -->
+    <div class="main-workspace mode-split" id="mainWorkspace">
+      <div class="scopes-column" id="sonarScopesPane">
+        <!-- BASS: Broadband Bearing-Time Waterfall -->
+        <div class="scope-card bass-card" data-scope-id="bass">
+          <div class="scope-header">
+            <div class="scope-title-group">
+              <span class="bezel-screw"></span>
+              <span id="bassTitle" class="scope-title-text">BASS WATERFALL [180°P ── 000° BOW ── 180°S]</span>
+            </div>
+            <div class="scope-controls-group">
+              <span id="bassStatus" class="scope-hint">DRAG TO STEER</span>
+              <button id="btnBassMode" class="hw-btn hw-btn-mini">BRG: REL</button>
+              <div class="scope-palette-picker" data-palette-for="bass"></div>
+            </div>
+          </div>
+          <div class="scope-canvas-wrap">
+            <canvas id="bassCanvas" class="scope-canvas" width="760" height="230"></canvas>
+          </div>
+        </div>
+
+        <!-- LOFAR: Narrowband Spectrogram & Harmonic Ruler -->
+        <div class="scope-card lofar-card" data-scope-id="lofar">
+          <div class="scope-header">
+            <div class="scope-title-group">
+              <span class="bezel-screw"></span>
+              <span id="lofarTitle" class="scope-title-text">LOFAR SPECTROGRAM [NARROWBAND 0 - 500 Hz | SBN]</span>
+            </div>
+            <div class="scope-controls-group">
+              <span class="scope-hint">DRAG HARMONIC RULER</span>
+              <button id="btnLofarBand" class="hw-btn hw-btn-mini">0-500Hz</button>
+              <div class="scope-palette-picker" data-palette-for="lofar"></div>
+            </div>
+          </div>
+          <div class="scope-canvas-wrap">
+            <canvas id="lofarCanvas" class="scope-canvas" width="760" height="230"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactical TMA Map & Bathymetric ENC / 3D Terrain Display -->
+      <div class="scope-card tactical-map-card" id="tacticalMapPane" data-scope-id="tactical">
+        <div class="scope-header">
+          <div class="scope-title-group">
+            <span class="bezel-screw"></span>
+            <span id="tacticalMapTitle" class="scope-title-text">TACTICAL TMA ENC [BATHYMETRY &amp; PDF]</span>
+          </div>
+          <div class="scope-controls-group">
+            <button id="btnMap3D" class="hw-btn hw-btn-mini" title="Toggle 2D Electronic Nautical Chart vs 3D Bathymetric Terrain Orbit">2D CHART</button>
+            <button id="btnMapOrient" class="hw-btn hw-btn-mini" title="Toggle North-Up vs Ownship Head-Up (000° Bow Up)">N-UP</button>
+            <button id="btnMapCenter" class="hw-btn hw-btn-mini active" title="Lock camera onto Ownship (drag map to free-pan)">CENTER</button>
+            <div class="scope-palette-picker" data-palette-for="tactical"></div>
+          </div>
+        </div>
+        <div class="scope-canvas-wrap">
+          <canvas id="tacticalMapCanvas" class="scope-canvas" width="520" height="500"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: 3D Sensor Array Monitor & Modular CIC Rack -->
+    <aside class="controls-column">
+      <!-- 3D Sensor Array Monitor -->
+      <div class="scope-card array-view-card" data-scope-id="array">
+        <div class="scope-header scope-header-compact">
+          <div class="scope-title-group">
+            <span class="bezel-screw"></span>
+            <span class="scope-title-text">3D HYDROPHONE ARRAY GEOMETRY</span>
+          </div>
+          <div class="scope-controls-group">
+            <div class="scope-palette-picker" data-palette-for="array"></div>
+          </div>
+        </div>
+        <div class="scope-canvas-wrap">
+          <canvas id="arrayCanvas" class="scope-canvas" width="360" height="108"></canvas>
+        </div>
+      </div>
+
+      <!-- Console Mode Selector Interlock Tabs -->
+      <div class="console-tabs" id="consoleTabs">
+        <button data-tab="cic" class="console-tab active"><span class="btn-led on"></span>CIC OPS</button>
+        <button data-tab="library" class="console-tab"><span class="btn-led"></span>ACINT LIB</button>
+        <button data-tab="sandbox" class="console-tab"><span class="btn-led"></span>SYS / ENV</button>
+      </div>
+
+      <!-- Tab 1: Operational CIC (Sonar + Contacts + Fire Control + Helm) -->
+      <div class="console-tab-pane active" id="tabPaneCic">
+        <div id="cicSensorContainer"></div>
+        <div id="contactListContainer"></div>
+        <div id="weaponsContainer"></div>
+        <div id="helmContainer"></div>
+      </div>
+
+      <!-- Tab 2: Acoustic Fingerprint Library (ACINT) -->
+      <div class="console-tab-pane" id="tabPaneLibrary">
+        <div id="libraryContainer"></div>
+      </div>
+
+      <!-- Tab 3: System Themes / Ocean Environment / Single-Player Sandbox -->
+      <div class="console-tab-pane" id="tabPaneSandbox">
+        <div id="sandboxContainer"></div>
+      </div>
+    </aside>
+
+    <!-- Bottom Row: DEMON Scope, SSP/Snell Ray Trace & Encrypted Comms Teletype -->
+    <div class="bottom-scopes-row">
+      <!-- DEMON: Envelope Demodulation (Blade Count & Shaft RPM) -->
+      <div class="scope-card demon-card" data-scope-id="demon">
+        <div class="scope-header">
+          <div class="scope-title-group">
+            <span class="bezel-screw"></span>
+            <span class="scope-title-text">DEMON SCOPE [CAVITATION ENVELOPE 0 - 40 Hz]</span>
+          </div>
+          <div class="scope-controls-group">
+            <span class="scope-hint">SHAFT RPM &amp; BLADES</span>
+            <div class="scope-palette-picker" data-palette-for="demon"></div>
+          </div>
+        </div>
+        <div class="scope-canvas-wrap">
+          <canvas id="demonCanvas" class="scope-canvas" width="520" height="165"></canvas>
+        </div>
+      </div>
+
+      <!-- SSP & Snell Ray Trace Cross-Section -->
+      <div class="scope-card raytrace-card" data-scope-id="raytrace">
+        <div class="scope-header">
+          <div class="scope-title-group">
+            <span class="bezel-screw"></span>
+            <span class="scope-title-text">OCEAN ACOUSTIC PROFILE [SSP &amp; SNELL RAYS]</span>
+          </div>
+          <div class="scope-controls-group">
+            <span class="scope-hint">THERMOCLINE / SOFAR</span>
+            <div class="scope-palette-picker" data-palette-for="raytrace"></div>
+          </div>
+        </div>
+        <div class="scope-canvas-wrap">
+          <canvas id="rayTraceCanvas" class="scope-canvas" width="520" height="165"></canvas>
+        </div>
+      </div>
+
+      <!-- Comms & Advisory Teletype Log -->
+      <div class="comms-log-card" id="commsLogContainer"></div>
+    </div>
+  </main>
+
+  <!-- Full-Screen Pre-Dive Tactical Intro Overlay -->
+  <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-hero-backdrop" aria-hidden="true"></div>
+    <div class="intro-stage">
+      <!-- Left Column: Visual Operational Theater Cards -->
+      <div class="intro-col-theaters">
+        <div class="intro-col-kicker">01 // OPERATIONAL THEATERS</div>
+        <div class="intro-theater-list">
+          <button type="button" class="intro-theater-card active" data-intro-theater="ulleung">
+            <div class="itc-head">
+              <div>
+                <div class="itc-name">EAST SEA</div>
+                <div class="itc-coord">37°28'N 131°12'E · ULLEUNG BASIN</div>
+              </div>
+              <span class="itc-dot"></span>
+            </div>
+            <div class="itc-thumb" data-theater-thumb="ulleung"></div>
+            <div class="itc-meta">SOFAR 180m · Strong Thermocline · Yamato Ridge</div>
+          </button>
+
+          <button type="button" class="intro-theater-card" data-intro-theater="giuk_gap">
+            <div class="itc-head">
+              <div>
+                <div class="itc-name">GIUK GAP</div>
+                <div class="itc-coord">64°15'N 011°30'W · ICELAND–FAEROE</div>
+              </div>
+              <span class="itc-dot"></span>
+            </div>
+            <div class="itc-thumb" data-theater-thumb="giuk_gap"></div>
+            <div class="itc-meta">Subpolar Sill · Ice-Edge Acoustics · Baleen Whales</div>
+          </button>
+
+          <button type="button" class="intro-theater-card" data-intro-theater="luzon_strait">
+            <div class="itc-head">
+              <div>
+                <div class="itc-name">LUZON STRAIT</div>
+                <div class="itc-coord">21°18'N 121°05'E · BASHI CHANNEL</div>
+              </div>
+              <span class="itc-dot"></span>
+            </div>
+            <div class="itc-thumb" data-theater-thumb="luzon_strait"></div>
+            <div class="itc-meta">Tropical Duct · Snapping Shrimp · Heavy Shipping</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Hero Title Over Submarine & Sonar Wavefront Artwork -->
+      <div class="intro-col-center">
+        <div class="intro-badge-row">
+          <span class="hull-rivet"></span>
+          <span class="intro-classification">SUBLANT // AN/BQQ-X ACOUSTIC COMBAT SUITE</span>
+          <span class="hull-rivet"></span>
+        </div>
+        <h1 id="introTitle" class="intro-title">SSN-X<br/>BLACKTIDE</h1>
+        <div class="intro-title-bar"></div>
+        <p class="intro-subtitle">
+          TACTICAL SUBMARINE SONAR SIMULATOR — PASSIVE TMA, BATHYMETRIC RAY TRACING &amp; ACOUSTIC INTELLIGENCE
+        </p>
+      </div>
+
+      <!-- Right Column: Brushed-Titanium Calibration Dock & START CTA -->
+      <div class="intro-col-dock">
+        <div class="intro-col-kicker">02 // CONSOLE CALIBRATION</div>
+
+        <div class="intro-cal-row">
+          <span class="intro-cal-label">HULL FINISH</span>
+          <div class="intro-hull-grid">
+            <button type="button" data-intro-hull="virginia" class="hw-btn hw-btn-mini active">VIRGINIA</button>
+            <button type="button" data-intro-hull="los_angeles" class="hw-btn hw-btn-mini">688i STEEL</button>
+            <button type="button" data-intro-hull="akula" class="hw-btn hw-btn-mini">AKULA TEAL</button>
+            <button type="button" data-intro-hull="rig_for_red" class="hw-btn hw-btn-mini">RIG RED</button>
+          </div>
+        </div>
+
+        <div class="intro-cal-row">
+          <span class="intro-cal-label">DISPLAY AMBIENT</span>
+          <div class="intro-btn-row">
+            <button id="btnIntroBrightness" type="button" class="hw-btn hw-btn-mini" style="width: 100%;">CRT: CIC</button>
+          </div>
+          <span class="intro-cal-hint">CIC: Dark Room · DAY: Bright Office</span>
+        </div>
+
+        <div class="intro-cal-row">
+          <span class="intro-cal-label">OCEAN INTELLIGENCE</span>
+          <div class="intro-intel-grid">
+            <button id="btnIntroAtlas" type="button" class="intro-icon-tile">
+              <span class="iit-icon">🌐</span>
+              <span class="iit-lbl">ATLAS</span>
+            </button>
+            <button id="btnIntroCodex" type="button" class="intro-icon-tile">
+              <span class="iit-icon">📘</span>
+              <span class="iit-lbl">CODEX</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="intro-audio-notice">
+          <span class="btn-led on"></span>
+          <span><strong>START</strong> engages 48kHz AudioWorklet DSP &amp; neural radio voice comms.</span>
+        </div>
+
+        <button id="btnIntroStart" type="button" class="intro-start-cta">
+          <span class="intro-start-label">START — DIVE &amp; ENGAGE SONAR</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

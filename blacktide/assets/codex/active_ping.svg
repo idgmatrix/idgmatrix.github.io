@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="pingBg" cx="25%" cy="50%" r="80%">
+      <stop offset="0%" stop-color="#124e41"/>
+      <stop offset="50%" stop-color="#051c22"/>
+      <stop offset="100%" stop-color="#02080d"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#pingBg)"/>
+  <!-- Terrain silhouette on right -->
+  <path d="M510,450 L600,320 L660,345 L735,235 L800,280 L800,450 Z" fill="#07161e" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Bow Dome Source -->
+  <path d="M0,185 L125,185 C175,185 198,204 198,225 C198,246 175,265 125,265 L0,265 Z" fill="#0f232c" stroke="#39ff7a" stroke-opacity="0.7" stroke-width="1.8"/>
+  <circle cx="176" cy="225" r="14" fill="#39ff7a" opacity="0.75"/>
+  <!-- High-power 3.5 kHz wavefronts -->
+  <g fill="none" stroke="#39ff7a" stroke-linecap="round">
+    <path d="M225,155 A95,95 0 0,1 225,295" stroke-opacity="0.85" stroke-width="3.2"/>
+    <path d="M285,120 A160,160 0 0,1 285,330" stroke-opacity="0.62" stroke-width="2.6"/>
+    <path d="M355,82 A235,235 0 0,1 355,368" stroke-opacity="0.42" stroke-width="2.2"/>
+    <path d="M435,45 A315,315 0 0,1 435,405" stroke-opacity="0.25" stroke-width="1.8"/>
+    <path d="M520,15 A395,395 0 0,1 520,435" stroke-opacity="0.14" stroke-width="1.4"/>
+  </g>
+</svg>
