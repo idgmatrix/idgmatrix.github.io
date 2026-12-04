@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SSN-X BLACKTIDE | Tactical Submarine Sonar Simulator</title>
-  <script type="module" crossorigin src="/blacktide/assets/index-BjCqj5I0.js"></script>
-  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-CzaRmlyE.css">
+  <script type="module" crossorigin src="/blacktide/assets/index-DAaevlAB.js"></script>
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-BjyZOHi9.css">
 </head>
 <body>
   <!-- Overhead Submarine CIC Bulkhead Bar -->
@@ -76,6 +76,10 @@
           <span id="hudSpeed" class="lcd-readout hud-val">4.0 kts</span>
         </div>
         <div class="hud-cell">
+          <span class="hud-lbl">HULL</span>
+          <span id="hudHull" class="lcd-readout hud-val">100%</span>
+        </div>
+        <div class="hud-cell">
           <span class="hud-lbl">DUCT</span>
           <span id="hudLayer" class="lcd-readout hud-val hud-layer">SOFAR CHANNEL</span>
         </div>
@@ -114,7 +118,8 @@
               <span id="lofarTitle" class="scope-title-text">LOFAR SPECTROGRAM [NARROWBAND 0 - 500 Hz | SBN]</span>
             </div>
             <div class="scope-controls-group">
-              <span class="scope-hint">DRAG HARMONIC RULER</span>
+              <span id="lofarModeHint" class="scope-hint">AUTO TRACKING (DRAG FOR MANUAL)</span>
+              <button id="btnLofarAuto" class="hw-btn hw-btn-mini active" title="Toggle Automatic Harmonic Ruler Tracking">AUTO</button>
               <button id="btnLofarBand" class="hw-btn hw-btn-mini">0-500Hz</button>
               <div class="scope-palette-picker" data-palette-for="lofar"></div>
             </div>
@@ -334,6 +339,20 @@
         <button id="btnIntroStart" type="button" class="intro-start-cta">
           <span class="intro-start-label">START — DIVE &amp; ENGAGE SONAR</span>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vessel Lost / Hull Breach Overlay -->
+  <div id="vesselLostModal" class="vessel-lost-modal hidden" role="dialog" aria-modal="true" aria-label="Vessel Lost">
+    <div class="vessel-lost-card">
+      <div class="vessel-lost-badge">EMERGENCY BLOW FAILED // CRUSH DEPTH</div>
+      <h2 class="vessel-lost-title">VESSEL LOST — HULL BREACH</h2>
+      <p id="vesselLostReason" class="vessel-lost-desc">Ownship struck by hostile heavyweight torpedo.</p>
+      <div id="vesselLostStats" class="vessel-lost-stats"></div>
+      <div class="vessel-lost-actions">
+        <button id="btnRetryTheater" class="intro-start-cta" type="button">RETRY THEATER</button>
+        <button id="btnLostOpenAtlas" class="hw-btn" type="button">CHANGE THEATER (ATLAS)</button>
       </div>
     </div>
   </div>
