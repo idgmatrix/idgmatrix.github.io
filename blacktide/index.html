@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SSN-X BLACKTIDE | Tactical Submarine Sonar Simulator</title>
-  <script type="module" crossorigin src="/blacktide/assets/index-DAaevlAB.js"></script>
-  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-BjyZOHi9.css">
+  <script type="module" crossorigin src="/blacktide/assets/index-CrGVEB4M.js"></script>
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-B8VHDhEa.css">
 </head>
 <body>
   <!-- Overhead Submarine CIC Bulkhead Bar -->
@@ -28,18 +28,25 @@
         </select>
       </div>
 
-      <!-- Quick Console Hull Finish Selector (4 Submarine Interiors) -->
-      <div class="hull-skin-bar" id="topHullBtns" title="Switch Submarine Console Metallic Hull Design">
-        <span class="bar-caption">CONSOLE</span>
-        <button data-hull-btn="virginia" class="hw-btn hw-btn-mini active">VIRGINIA</button>
-        <button data-hull-btn="los_angeles" class="hw-btn hw-btn-mini">688i STEEL</button>
-        <button data-hull-btn="akula" class="hw-btn hw-btn-mini">AKULA TEAL</button>
-        <button data-hull-btn="rig_for_red" class="hw-btn hw-btn-mini">RIG RED</button>
+      <!-- Quick Console Hull Finish Selector (Compact Dropdown) -->
+      <div class="hull-skin-bar" title="Switch Submarine Console Metallic Hull Design">
+        <span class="bar-caption">HULL</span>
+        <select id="topHullSelect" class="ctrl-select top-select">
+          <option value="virginia" selected>VIRGINIA</option>
+          <option value="los_angeles">688i STEEL</option>
+          <option value="akula">AKULA TEAL</option>
+          <option value="rig_for_red">RIG RED</option>
+        </select>
       </div>
 
-      <!-- CRT Display Brightness Mode Toggle (CIC Low-Light vs Daylight/Office) -->
+      <!-- CRT Display Brightness Mode Toggle (Dual-State Rocker: CIC / DAY) -->
       <div class="hull-skin-bar" title="Toggle All Sonar CRT Displays: CIC (Tactical Dark) / DAY (Bright Office)">
-        <button id="btnCrtBrightness" class="hw-btn hw-btn-mini" type="button">CRT: CIC</button>
+        <button id="btnCrtBrightness" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a">
+          <span class="seg-prefix">CRT</span>
+          <span class="seg-opt seg-a">CIC</span>
+          <span class="seg-sep">/</span>
+          <span class="seg-opt seg-b">DAY</span>
+        </button>
       </div>
 
       <!-- Briefing / Global Atlas / Acoustic Codex Triggers -->
@@ -101,12 +108,39 @@
             </div>
             <div class="scope-controls-group">
               <span id="bassStatus" class="scope-hint">DRAG TO STEER</span>
-              <button id="btnBassMode" class="hw-btn hw-btn-mini">BRG: REL</button>
+              <button id="btnBassMode" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a" title="Switch Relative (Bow 000°) vs True North Bearing">
+                <span class="seg-prefix">BRG</span>
+                <span class="seg-opt seg-a">REL</span>
+                <span class="seg-sep">/</span>
+                <span class="seg-opt seg-b">TRUE</span>
+              </button>
               <div class="scope-palette-picker" data-palette-for="bass"></div>
             </div>
           </div>
           <div class="scope-canvas-wrap">
-            <canvas id="bassCanvas" class="scope-canvas" width="760" height="230"></canvas>
+            <canvas id="bassCanvas" class="scope-canvas" width="760" height="200"></canvas>
+          </div>
+        </div>
+
+        <!-- BROADBAND: Wideband 0 - 10 kHz Frequency-Time Spectrogram Waterfall -->
+        <div class="scope-card broadband-card" data-scope-id="broadband">
+          <div class="scope-header">
+            <div class="scope-title-group">
+              <span class="bezel-screw"></span>
+              <span id="broadbandTitle" class="scope-title-text">BROADBAND SPECTROGRAM [WIDEBAND 0 - 10 kHz | LIN]</span>
+            </div>
+            <div class="scope-controls-group">
+              <span class="scope-hint">PING · BIO · TRANSIENT</span>
+              <button id="btnBroadbandScale" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a" title="Switch Linear (0–10 kHz) vs Logarithmic (100 Hz–10 kHz) frequency axis">
+                <span class="seg-opt seg-a">LIN</span>
+                <span class="seg-sep">/</span>
+                <span class="seg-opt seg-b">LOG</span>
+              </button>
+              <div class="scope-palette-picker" data-palette-for="broadband"></div>
+            </div>
+          </div>
+          <div class="scope-canvas-wrap">
+            <canvas id="broadbandCanvas" class="scope-canvas" width="760" height="150"></canvas>
           </div>
         </div>
 
@@ -119,8 +153,16 @@
             </div>
             <div class="scope-controls-group">
               <span id="lofarModeHint" class="scope-hint">AUTO TRACKING (DRAG FOR MANUAL)</span>
-              <button id="btnLofarAuto" class="hw-btn hw-btn-mini active" title="Toggle Automatic Harmonic Ruler Tracking">AUTO</button>
-              <button id="btnLofarBand" class="hw-btn hw-btn-mini">0-500Hz</button>
+              <button id="btnLofarAuto" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a" title="Toggle Automatic vs Manual Harmonic Ruler Tracking">
+                <span class="seg-opt seg-a">AUTO</span>
+                <span class="seg-sep">/</span>
+                <span class="seg-opt seg-b">MAN</span>
+              </button>
+              <button id="btnLofarBand" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a" title="Switch LOFAR Narrowband Frequency Span">
+                <span class="seg-opt seg-a">500</span>
+                <span class="seg-sep">/</span>
+                <span class="seg-opt seg-b">1200Hz</span>
+              </button>
               <div class="scope-palette-picker" data-palette-for="lofar"></div>
             </div>
           </div>
@@ -138,9 +180,22 @@
             <span id="tacticalMapTitle" class="scope-title-text">TACTICAL TMA ENC [BATHYMETRY &amp; PDF]</span>
           </div>
           <div class="scope-controls-group">
-            <button id="btnMap3D" class="hw-btn hw-btn-mini" title="Toggle 2D Electronic Nautical Chart vs 3D Bathymetric Terrain Orbit">2D CHART</button>
-            <button id="btnMapOrient" class="hw-btn hw-btn-mini" title="Toggle North-Up vs Ownship Head-Up (000° Bow Up)">N-UP</button>
-            <button id="btnMapCenter" class="hw-btn hw-btn-mini active" title="Lock camera onto Ownship (drag map to free-pan)">CENTER</button>
+            <button id="btnMap3D" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a" title="Toggle 2D Electronic Nautical Chart vs 3D Bathymetric Terrain Orbit">
+              <span class="seg-opt seg-a">2D</span>
+              <span class="seg-sep">/</span>
+              <span class="seg-opt seg-b">3D</span>
+            </button>
+            <div id="map3DStyleGroup" class="seg-tri-group hidden" title="3D Bathymetric Terrain Rendering Style">
+              <button type="button" data-terrain-style="wire" class="hw-btn hw-btn-mini active">WIRE</button>
+              <button type="button" data-terrain-style="contour" class="hw-btn hw-btn-mini">ISO</button>
+              <button type="button" data-terrain-style="points" class="hw-btn hw-btn-mini">PTS</button>
+            </div>
+            <button id="btnMapOrient" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a" title="Toggle North-Up vs Ownship Head-Up (000° Bow Up)">
+              <span class="seg-opt seg-a">N-UP</span>
+              <span class="seg-sep">/</span>
+              <span class="seg-opt seg-b">H-UP</span>
+            </button>
+            <button id="btnMapCenter" class="hw-btn hw-btn-mini active" type="button" title="Lock camera onto Ownship (drag map to free-pan)">CENTER</button>
             <div class="scope-palette-picker" data-palette-for="tactical"></div>
           </div>
         </div>
@@ -164,7 +219,7 @@
           </div>
         </div>
         <div class="scope-canvas-wrap">
-          <canvas id="arrayCanvas" class="scope-canvas" width="360" height="108"></canvas>
+          <canvas id="arrayCanvas" class="scope-canvas" width="360" height="118"></canvas>
         </div>
       </div>
 
@@ -312,7 +367,12 @@
         <div class="intro-cal-row">
           <span class="intro-cal-label">DISPLAY AMBIENT</span>
           <div class="intro-btn-row">
-            <button id="btnIntroBrightness" type="button" class="hw-btn hw-btn-mini" style="width: 100%;">CRT: CIC</button>
+            <button id="btnIntroBrightness" type="button" class="hw-btn hw-btn-mini seg-toggle" data-state="a" style="width: 100%; justify-content: center;">
+              <span class="seg-prefix">CRT</span>
+              <span class="seg-opt seg-a">CIC</span>
+              <span class="seg-sep">/</span>
+              <span class="seg-opt seg-b">DAY</span>
+            </button>
           </div>
           <span class="intro-cal-hint">CIC: Dark Room · DAY: Bright Office</span>
         </div>
