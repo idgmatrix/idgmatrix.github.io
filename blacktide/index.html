@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SSN-X BLACKTIDE | Tactical Submarine Sonar Simulator</title>
-  <script type="module" crossorigin src="/blacktide/assets/index-dFC1-1vr.js"></script>
+  <script type="module" crossorigin src="/blacktide/assets/index-Bgp0I-FW.js"></script>
   <link rel="modulepreload" crossorigin href="/blacktide/assets/vendor-three-Dhi8qb01.js">
-  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-CAJsdjg5.css">
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-CVSDNsfE.css">
 </head>
 <body>
   <!-- Overhead Submarine CIC Bulkhead Bar -->
@@ -132,6 +132,12 @@
             </div>
             <div class="scope-controls-group">
               <span class="scope-hint">PING · BIO · TRANSIENT</span>
+              <div id="broadbandCompGroup" class="seg-tri-group" title="Broadband Time Compression (Peak-Hold frames/row): 1x (~3s 60Hz) · 2x (~6s 30Hz) · 3x (~10s 20Hz) · 6x (~19s 10Hz)">
+                <button type="button" data-bb-comp="1" class="hw-btn hw-btn-mini">1x</button>
+                <button type="button" data-bb-comp="2" class="hw-btn hw-btn-mini">2x</button>
+                <button type="button" data-bb-comp="3" class="hw-btn hw-btn-mini active">3x</button>
+                <button type="button" data-bb-comp="6" class="hw-btn hw-btn-mini">6x</button>
+              </div>
               <button id="btnBroadbandScale" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a" title="Switch Linear (0–10 kHz) vs Logarithmic (100 Hz–10 kHz) frequency axis">
                 <span class="seg-opt seg-a">LIN</span>
                 <span class="seg-sep">/</span>
