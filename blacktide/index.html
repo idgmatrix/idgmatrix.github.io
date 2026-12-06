@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SSN-X BLACKTIDE | Tactical Submarine Sonar Simulator</title>
-  <script type="module" crossorigin src="/blacktide/assets/index-DsE2QsSZ.js"></script>
+  <script type="module" crossorigin src="/blacktide/assets/index-BAk1wjoZ.js"></script>
   <link rel="modulepreload" crossorigin href="/blacktide/assets/vendor-three-Dhi8qb01.js">
-  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-9mbBWxFk.css">
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-DvmAQ_8Z.css">
 </head>
 <body>
   <!-- Overhead Submarine CIC Bulkhead Bar -->
@@ -55,6 +55,7 @@
         <button id="btnOpenIntro" class="hw-btn hw-btn-mini" type="button" title="Open Pre-Dive Briefing & Intro">BRIEF</button>
         <button id="btnOpenAtlas" class="hw-btn hw-btn-mini" type="button" title="Open Global Ocean & Soundscape Atlas">ATLAS</button>
         <button id="btnOpenCodex" class="hw-btn hw-btn-mini" type="button" title="Open Acoustic Discovery Codex">CODEX</button>
+        <button id="btnOpenMultiplayer" class="hw-btn hw-btn-mini" type="button" title="Online Tactical Multiplayer (Authoritative Server)">MULTI</button>
       </div>
     </div>
 
@@ -94,6 +95,19 @@
       </div>
     </div>
   </header>
+
+  <!-- Multiplayer Spectator Mode Banner (Option A Follow-Cam) -->
+  <div id="spectatorBanner" class="spectator-banner hidden" role="region" aria-label="Spectator Mode">
+    <div class="spectator-banner-left">
+      <span class="spectator-pill">◉ SPECTATOR MODE — OWNSHIP LOST</span>
+      <span id="spectateTargetLabel" class="spectator-target">FOLLOWING: ---</span>
+    </div>
+    <div class="spectator-banner-actions">
+      <button id="btnSpectatePrev" class="hw-btn hw-btn-mini" type="button">◀ PREV</button>
+      <button id="btnSpectateNext" class="hw-btn hw-btn-mini" type="button">NEXT ▶</button>
+      <button id="btnSpectateLobby" class="hw-btn hw-btn-mini" type="button">LOBBY</button>
+    </div>
+  </div>
 
   <!-- Main Submarine CIC Rack Layout -->
   <main class="app-container">
@@ -423,6 +437,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Authoritative Multiplayer Lobby / Match Result Overlay -->
+  <div id="lobbyOverlay" class="lobby-modal hidden" role="dialog" aria-modal="true" aria-label="Tactical Multiplayer Lobby"></div>
 
 </body>
 </html>
