@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SSN-X BLACKTIDE | Tactical Submarine Sonar Simulator</title>
-  <script type="module" crossorigin src="/blacktide/assets/index-BAk1wjoZ.js"></script>
+  <script type="module" crossorigin src="/blacktide/assets/index-BPstkQfW.js"></script>
   <link rel="modulepreload" crossorigin href="/blacktide/assets/vendor-three-Dhi8qb01.js">
-  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-DvmAQ_8Z.css">
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-nb52GWap.css">
 </head>
 <body>
   <!-- Overhead Submarine CIC Bulkhead Bar -->
@@ -50,12 +50,18 @@
         </button>
       </div>
 
-      <!-- Briefing / Global Atlas / Acoustic Codex Triggers -->
+      <!-- Briefing / Global Atlas / Acoustic Codex / Multi Triggers -->
       <div class="hull-skin-bar">
         <button id="btnOpenIntro" class="hw-btn hw-btn-mini" type="button" title="Open Pre-Dive Briefing & Intro">BRIEF</button>
         <button id="btnOpenAtlas" class="hw-btn hw-btn-mini" type="button" title="Open Global Ocean & Soundscape Atlas">ATLAS</button>
         <button id="btnOpenCodex" class="hw-btn hw-btn-mini" type="button" title="Open Acoustic Discovery Codex">CODEX</button>
         <button id="btnOpenMultiplayer" class="hw-btn hw-btn-mini" type="button" title="Online Tactical Multiplayer (Authoritative Server)">MULTI</button>
+      </div>
+
+      <!-- Slide-Out Console Drawers (On-Demand Panels) -->
+      <div class="hull-skin-bar drawer-triggers" id="drawerTriggers" title="Open Auxiliary Consoles">
+        <button id="btnDrawerAcint" data-drawer="acint" class="hw-btn hw-btn-mini" type="button" title="ACINT Acoustic Fingerprint Library">ACINT</button>
+        <button id="btnDrawerSys" data-drawer="sys" class="hw-btn hw-btn-mini" type="button" title="Console Skins, Ocean Environment & Sandbox">SYS</button>
       </div>
     </div>
 
@@ -222,65 +228,67 @@
         </div>
         <div class="scope-canvas-wrap">
           <canvas id="tacticalMapCanvas" class="scope-canvas" width="520" height="500"></canvas>
+          <div id="wireControlOverlay" class="wire-floating-bar hidden" aria-label="Torpedo Wire Guidance"></div>
         </div>
       </div>
     </div>
 
-    <!-- Right Column: 3D Sensor Array Monitor & Modular CIC Rack -->
+    <!-- Right Slim Column: 5-Lamp Glass Annunciator, Compact 3D Array, Sonar & CIC Contact Rack (Zero-Scroll) -->
     <aside class="controls-column">
-      <!-- 3D Sensor Array Monitor -->
+      <div id="annunciatorStrip" class="annunciator-strip" role="status" aria-label="Submarine Bridge Alarms">
+        <div id="lampShoal" class="annun-lamp" title="Shallow shoal or ridge ahead — climb depth recommended">
+          <span class="annun-dome"></span>
+          <span class="annun-lbl">SHOAL</span>
+        </div>
+        <div id="lampGround" class="annun-lamp" title="Seabed grounding impact / critical under-keel clearance">
+          <span class="annun-dome"></span>
+          <span class="annun-lbl">GRND</span>
+        </div>
+        <div id="lampPing" class="annun-lamp" title="Active sonar intercept or active transmission in water">
+          <span class="annun-dome"></span>
+          <span class="annun-lbl">PING</span>
+        </div>
+        <div id="lampTorp" class="annun-lamp" title="Hostile torpedo transient detected">
+          <span class="annun-dome"></span>
+          <span class="annun-lbl">TORP</span>
+        </div>
+        <div id="lampCav" class="annun-lamp" title="Ownship propeller cavitation or emergency air blow">
+          <span class="annun-dome"></span>
+          <span class="annun-lbl">CAV</span>
+        </div>
+      </div>
+
+      <!-- Compact Always-Visible 3D Hydrophone Array Monitor -->
       <div class="scope-card array-view-card" data-scope-id="array">
         <div class="scope-header scope-header-compact">
           <div class="scope-title-group">
             <span class="bezel-screw"></span>
-            <span class="scope-title-text">3D HYDROPHONE ARRAY GEOMETRY</span>
+            <span class="scope-title-text">3D HYDROPHONE ARRAY</span>
           </div>
           <div class="scope-controls-group">
             <div class="scope-palette-picker" data-palette-for="array"></div>
           </div>
         </div>
         <div class="scope-canvas-wrap">
-          <canvas id="arrayCanvas" class="scope-canvas" width="360" height="118"></canvas>
+          <canvas id="arrayCanvas" class="scope-canvas" width="320" height="86"></canvas>
         </div>
       </div>
 
-      <!-- Console Mode Selector Interlock Tabs -->
-      <div class="console-tabs" id="consoleTabs">
-        <button data-tab="cic" class="console-tab active"><span class="btn-led on"></span>CIC OPS</button>
-        <button data-tab="library" class="console-tab"><span class="btn-led"></span>ACINT LIB</button>
-        <button data-tab="sandbox" class="console-tab"><span class="btn-led"></span>SYS / ENV</button>
-      </div>
-
-      <!-- Tab 1: Operational CIC (Sonar + Contacts + Fire Control + Helm) -->
-      <div class="console-tab-pane active" id="tabPaneCic">
-        <div id="cicSensorContainer"></div>
-        <div id="contactListContainer"></div>
-        <div id="weaponsContainer"></div>
-        <div id="helmContainer"></div>
-      </div>
-
-      <!-- Tab 2: Acoustic Fingerprint Library (ACINT) -->
-      <div class="console-tab-pane" id="tabPaneLibrary">
-        <div id="libraryContainer"></div>
-      </div>
-
-      <!-- Tab 3: System Themes / Ocean Environment / Single-Player Sandbox -->
-      <div class="console-tab-pane" id="tabPaneSandbox">
-        <div id="sandboxContainer"></div>
-      </div>
+      <div id="cicSensorContainer"></div>
+      <div id="contactListContainer"></div>
     </aside>
 
-    <!-- Bottom Row: DEMON Scope, SSP/Snell Ray Trace & Encrypted Comms Teletype -->
-    <div class="bottom-scopes-row">
+    <!-- Bottom Bridge Dual Deck Row: DEMON, SSP/RayTrace, Physical Helm, Weapons Bay & Comms -->
+    <div class="bottom-bridge-row">
       <!-- DEMON: Envelope Demodulation (Blade Count & Shaft RPM) -->
       <div class="scope-card demon-card" data-scope-id="demon">
         <div class="scope-header">
           <div class="scope-title-group">
             <span class="bezel-screw"></span>
-            <span class="scope-title-text">DEMON SCOPE [CAVITATION ENVELOPE 0 - 40 Hz]</span>
+            <span class="scope-title-text">DEMON SCOPE [0 - 40 Hz]</span>
           </div>
           <div class="scope-controls-group">
-            <span class="scope-hint">SHAFT RPM &amp; BLADES</span>
+            <span class="scope-hint">RPM / BLADE</span>
             <div class="scope-palette-picker" data-palette-for="demon"></div>
           </div>
         </div>
@@ -294,10 +302,10 @@
         <div class="scope-header">
           <div class="scope-title-group">
             <span class="bezel-screw"></span>
-            <span class="scope-title-text">OCEAN ACOUSTIC PROFILE [SSP &amp; SNELL RAYS]</span>
+            <span class="scope-title-text">SSP &amp; SNELL RAYS</span>
           </div>
           <div class="scope-controls-group">
-            <span class="scope-hint">THERMOCLINE / SOFAR</span>
+            <span class="scope-hint">THERMO / SOFAR</span>
             <div class="scope-palette-picker" data-palette-for="raytrace"></div>
           </div>
         </div>
@@ -306,10 +314,36 @@
         </div>
       </div>
 
+      <!-- Physical Helm & Diving Station -->
+      <div id="helmContainer" class="bridge-deck-slot helm-deck-slot"></div>
+
+      <!-- Physical Weapons Fire Control Bay -->
+      <div id="weaponsContainer" class="bridge-deck-slot wpn-deck-slot"></div>
+
       <!-- Comms & Advisory Teletype Log -->
       <div class="comms-log-card" id="commsLogContainer"></div>
     </div>
   </main>
+
+  <!-- On-Demand Right Slide-Out Drawer (ACINT Library / System & Sandbox — zero blur over scopes!) -->
+  <aside id="sideDrawerPanel" class="side-drawer-panel hidden" role="dialog" aria-label="Auxiliary Console Drawer">
+    <div class="side-drawer-head">
+      <div class="side-drawer-tabs">
+        <button type="button" data-drawer-tab="acint" class="hw-btn hw-btn-mini">ACINT LIB</button>
+        <button type="button" data-drawer-tab="sys" class="hw-btn hw-btn-mini">SYS / ENV</button>
+      </div>
+      <span id="sideDrawerTitle" class="side-drawer-title">AUX CONSOLE</span>
+      <button id="btnCloseSideDrawer" type="button" class="hw-btn hw-btn-mini" title="Close Drawer (Esc)">✕</button>
+    </div>
+    <div class="side-drawer-body">
+      <div id="drawerPaneAcint" class="side-drawer-pane">
+        <div id="libraryContainer"></div>
+      </div>
+      <div id="drawerPaneSys" class="side-drawer-pane">
+        <div id="sandboxContainer"></div>
+      </div>
+    </div>
+  </aside>
 
   <!-- Full-Screen Pre-Dive Tactical Intro Overlay -->
   <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
