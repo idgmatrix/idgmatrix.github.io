@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="abyssBg" cx="50%" cy="32%" r="75%">
+      <stop offset="0%" stop-color="#0b2e3d"/>
+      <stop offset="55%" stop-color="#051722"/>
+      <stop offset="100%" stop-color="#020a10"/>
+    </radialGradient>
+    <linearGradient id="skyGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d2336"/>
+      <stop offset="100%" stop-color="#071824"/>
+    </linearGradient>
+    <filter id="cyanGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="amberGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#abyssBg)"/>
+  <rect width="1280" height="190" fill="url(#skyGlow)"/>
+
+  <!-- Rotor downwash cone & surface chop -->
+  <g opacity="0.24" fill="#38bdf8">
+    <polygon points="480,108 800,108 910,192 370,192"/>
+  </g>
+  <path d="M0,190 Q160,180 320,194 T640,188 T960,196 T1280,188" fill="none" stroke="#38bdf8" stroke-width="2.4" opacity="0.7"/>
+  <!-- Surface downwash rings -->
+  <g fill="none" stroke="#67e8f9" opacity="0.5">
+    <ellipse cx="640" cy="190" rx="140" ry="12" stroke-width="2"/>
+    <ellipse cx="640" cy="190" rx="235" ry="18" stroke-width="1.4" stroke-dasharray="12 6"/>
+    <ellipse cx="640" cy="190" rx="340" ry="24" stroke-width="1"/>
+  </g>
+
+  <!-- ASW Helicopter silhouette -->
+  <g transform="translate(640,95)">
+    <!-- Spinning main rotor disk -->
+    <line x1="-220" y1="-26" x2="220" y2="-26" stroke="#67e8f9" stroke-width="3.5" filter="url(#cyanGlow)"/>
+    <ellipse cx="0" cy="-26" rx="225" ry="9" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="16 8" opacity="0.65"/>
+    <rect x="-8" y="-26" width="16" height="14" fill="#1e3a4a" stroke="#67e8f9" stroke-width="1.5"/>
+    <!-- Fuselage + tail boom -->
+    <path d="M-95,2 L-190,-6 L-215,-22 L-225,-22 L-205,4 L-190,10 L-95,12 C-65,24 45,26 88,12 C110,5 112,-10 78,-14 L-60,-14 Z"
+          fill="#0f2533" stroke="#67e8f9" stroke-width="2"/>
+    <!-- Cockpit canopy -->
+    <path d="M45,-10 L82,-8 C96,-4 96,5 80,10 L45,10 Z" fill="#22d3ee" opacity="0.32"/>
+    <!-- Tail rotor -->
+    <circle cx="-214" cy="-14" r="16" fill="none" stroke="#67e8f9" stroke-width="1.6" stroke-dasharray="6 4"/>
+  </g>
+
+  <!-- Thermocline layer -->
+  <path d="M0,335 Q320,325 640,340 T1280,332" fill="none" stroke="#22d3ee" stroke-width="1.4" stroke-dasharray="14 10" opacity="0.45"/>
+
+  <!-- Winch cable piercing thermocline -->
+  <line x1="640" y1="115" x2="640" y2="510" stroke="#fbbf24" stroke-width="2.6" filter="url(#amberGlow)"/>
+
+  <!-- AN/AQS-22 Dipping Sonar transducer & 4.2 kHz active rings -->
+  <g transform="translate(640,515)">
+    <g fill="none" stroke="#fbbf24" filter="url(#amberGlow)">
+      <circle cx="0" cy="0" r="56" stroke-width="2.6" opacity="0.85"/>
+      <circle cx="0" cy="0" r="112" stroke-width="2" opacity="0.58" stroke-dasharray="14 7"/>
+      <circle cx="0" cy="0" r="175" stroke-width="1.5" opacity="0.38"/>
+      <circle cx="0" cy="0" r="245" stroke-width="1.1" opacity="0.2" stroke-dasharray="18 10"/>
+    </g>
+    <rect x="-12" y="-22" width="24" height="44" rx="8" fill="#2b1b0a" stroke="#fde68a" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="6" fill="#fbbf24"/>
+  </g>
+</svg>

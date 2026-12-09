@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SSN-X BLACKTIDE | Tactical Submarine Sonar Simulator</title>
-  <script type="module" crossorigin src="/blacktide/assets/index-X_sPUuaZ.js"></script>
+  <script type="module" crossorigin src="/blacktide/assets/index-DsPM4yla.js"></script>
   <link rel="modulepreload" crossorigin href="/blacktide/assets/vendor-three-Dhi8qb01.js">
-  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-BqVwR0Pc.css">
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-9tsQ-YKx.css">
 </head>
 <body>
   <!-- Overhead Submarine CIC Bulkhead Bar -->
@@ -62,6 +62,7 @@
       <div class="hull-skin-bar drawer-triggers" id="drawerTriggers" title="Open Auxiliary Consoles">
         <button id="btnDrawerAcint" data-drawer="acint" class="hw-btn hw-btn-mini" type="button" title="ACINT Acoustic Fingerprint Library">ACINT</button>
         <button id="btnDrawerSys" data-drawer="sys" class="hw-btn hw-btn-mini" type="button" title="Console Skins, Ocean Environment & Sandbox">SYS</button>
+        <button id="btnDrawerLab" data-drawer="lab" class="hw-btn hw-btn-mini" type="button" title="Acoustic Lab: Soundscape Inspector & Propagation Bypass">LAB</button>
       </div>
     </div>
 
@@ -305,7 +306,7 @@
             <span class="scope-title-text">SSP &amp; SNELL RAYS</span>
           </div>
           <div class="scope-controls-group">
-            <span class="scope-hint">THERMO / SOFAR</span>
+            <span id="rayTraceClockHint" class="scope-hint">THERMO / SOFAR</span>
             <div class="scope-palette-picker" data-palette-for="raytrace"></div>
           </div>
         </div>
@@ -331,6 +332,7 @@
       <div class="side-drawer-tabs">
         <button type="button" data-drawer-tab="acint" class="hw-btn hw-btn-mini">ACINT LIB</button>
         <button type="button" data-drawer-tab="sys" class="hw-btn hw-btn-mini">SYS / ENV</button>
+        <button type="button" data-drawer-tab="lab" class="hw-btn hw-btn-mini">LAB</button>
       </div>
       <span id="sideDrawerTitle" class="side-drawer-title">AUX CONSOLE</span>
       <button id="btnCloseSideDrawer" type="button" class="hw-btn hw-btn-mini" title="Close Drawer (Esc)">✕</button>
@@ -341,6 +343,9 @@
       </div>
       <div id="drawerPaneSys" class="side-drawer-pane">
         <div id="sandboxContainer"></div>
+      </div>
+      <div id="drawerPaneLab" class="side-drawer-pane">
+        <div id="labContainer"></div>
       </div>
     </div>
   </aside>
