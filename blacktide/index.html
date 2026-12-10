@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SSN-X BLACKTIDE | Tactical Submarine Sonar Simulator</title>
-  <script type="module" crossorigin src="/blacktide/assets/index-Do2g87GM.js"></script>
-  <link rel="modulepreload" crossorigin href="/blacktide/assets/vendor-three-Dhi8qb01.js">
-  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-DIZzwj-q.css">
+  <script type="module" crossorigin src="/blacktide/assets/index-RCOsAX9Q.js"></script>
+  <link rel="modulepreload" crossorigin href="/blacktide/assets/vendor-three-BOc7MWYS.js">
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-BZxYSxxV.css">
 </head>
 <body>
   <!-- Overhead Submarine CIC Bulkhead Bar -->
@@ -217,7 +217,13 @@
               <button type="button" data-terrain-style="wire" class="hw-btn hw-btn-mini active">WIRE</button>
               <button type="button" data-terrain-style="contour" class="hw-btn hw-btn-mini">ISO</button>
               <button type="button" data-terrain-style="points" class="hw-btn hw-btn-mini">PTS</button>
+              <button type="button" data-terrain-style="realism" class="hw-btn hw-btn-mini" title="Realistic Underwater Seabed &amp; 3D Vessel Models">REAL</button>
             </div>
+            <button id="btnMap3DModels" class="hw-btn hw-btn-mini seg-toggle hidden" type="button" data-state="a" title="Toggle Tactical Symbols vs 3D Vessel &amp; Marine Models">
+              <span class="seg-opt seg-a">SYM</span>
+              <span class="seg-sep">/</span>
+              <span class="seg-opt seg-b">MDL</span>
+            </button>
             <button id="btnMapOrient" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a" title="Toggle North-Up vs Ownship Head-Up (000° Bow Up)">
               <span class="seg-opt seg-a">N-UP</span>
               <span class="seg-sep">/</span>
@@ -508,8 +514,12 @@
         </div>
       </div>
     </div>
+    <button id="btnIntroCredits" type="button" class="intro-credits-btn" title="Credits &amp; Open-Source Licenses">CREDITS &amp; LICENSES</button>
     <button id="btnIntroMotionToggle" type="button" class="intro-motion-toggle">PAUSE MOTION</button>
   </div>
+
+  <!-- Credits & Open-Source License Notices Modal -->
+  <div id="creditsModal" class="credits-modal hidden" role="dialog" aria-modal="true" aria-labelledby="creditsModalTitle"></div>
 
   <!-- Vessel Lost / Hull Breach Overlay -->
   <div id="vesselLostModal" class="vessel-lost-modal hidden" role="dialog" aria-modal="true" aria-label="Vessel Lost">
