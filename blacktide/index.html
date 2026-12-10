@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SSN-X BLACKTIDE | Tactical Submarine Sonar Simulator</title>
-  <script type="module" crossorigin src="/blacktide/assets/index-BHh8OUc8.js"></script>
+  <script type="module" crossorigin src="/blacktide/assets/index-Do2g87GM.js"></script>
   <link rel="modulepreload" crossorigin href="/blacktide/assets/vendor-three-Dhi8qb01.js">
-  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-BXXM-pzu.css">
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/index-DIZzwj-q.css">
 </head>
 <body>
   <!-- Overhead Submarine CIC Bulkhead Bar -->
@@ -352,11 +352,53 @@
 
   <!-- Full-Screen Pre-Dive Tactical Intro Overlay -->
   <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
-    <div class="intro-hero-backdrop" aria-hidden="true"></div>
+    <!-- 2.5D Multi-Plane Deep-Sea Parallax Stage -->
+    <div class="intro-parallax-stage" id="introParallaxStage" aria-hidden="true">
+      <!-- Plane 0 (Far): Theater-Reactive Deep Ocean Backdrops -->
+      <div class="intro-plane intro-plane-far" data-parallax-plane="far">
+        <img class="intro-far-img active" data-far-theater="ulleung" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" />
+        <img class="intro-far-img" data-far-theater="giuk_gap" alt="" width="1920" height="1080" fetchpriority="low" decoding="async" />
+        <img class="intro-far-img" data-far-theater="luzon_strait" alt="" width="1920" height="1080" fetchpriority="low" decoding="async" />
+        <div class="intro-caustic-shafts"></div>
+      </div>
+      <div class="intro-depth-scrim"></div>
+
+      <!-- Plane 1 (Midground): Transparent RGBA Stealth Submarine + Bow Sonar Wavefront -->
+      <div class="intro-plane intro-plane-mid" data-parallax-plane="mid">
+        <div class="intro-sub-buoyancy">
+          <img id="introSubLayer" class="intro-layer-img intro-sub-img" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" />
+          <div class="intro-sonar-rings">
+            <span class="intro-sonar-ring r1"></span>
+            <span class="intro-sonar-ring r2"></span>
+            <span class="intro-sonar-ring r3"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plane 2 (Near-Lens): Transparent RGBA Abyssal Basalt Outcrops -->
+      <div class="intro-plane intro-plane-near" data-parallax-plane="near">
+        <img id="introNearLayer" class="intro-layer-img intro-near-img" alt="" width="1920" height="1080" decoding="async" />
+      </div>
+
+      <!-- Plane 3 (Foreground Particles): Marine Snow Motes -->
+      <div class="intro-plane intro-plane-snow" data-parallax-plane="snow">
+        <span class="intro-snow-mote m1"></span>
+        <span class="intro-snow-mote m2"></span>
+        <span class="intro-snow-mote m3"></span>
+        <span class="intro-snow-mote m4"></span>
+        <span class="intro-snow-mote m5"></span>
+        <span class="intro-snow-mote m6"></span>
+        <span class="intro-snow-mote m7"></span>
+        <span class="intro-snow-mote m8"></span>
+        <span class="intro-snow-mote m9"></span>
+        <span class="intro-snow-mote m10"></span>
+      </div>
+    </div>
+
     <div class="intro-stage">
       <!-- Left Column: Visual Operational Theater Cards -->
       <div class="intro-col-theaters">
-        <div class="intro-col-kicker">01 // OPERATIONAL THEATERS</div>
+        <div class="intro-col-kicker">OPERATIONAL THEATERS</div>
         <div class="intro-theater-list">
           <button type="button" class="intro-theater-card active" data-intro-theater="ulleung">
             <div class="itc-head">
@@ -367,7 +409,7 @@
               <span class="itc-dot"></span>
             </div>
             <div class="itc-thumb" data-theater-thumb="ulleung"></div>
-            <div class="itc-meta">SOFAR 180m · Strong Thermocline · Yamato Ridge</div>
+            <div class="itc-meta">SOFAR 180m · Strong Thermocline · Donghae Ridge</div>
           </button>
 
           <button type="button" class="intro-theater-card" data-intro-theater="giuk_gap">
@@ -406,13 +448,13 @@
         <h1 id="introTitle" class="intro-title">SSN-X<br/>BLACKTIDE</h1>
         <div class="intro-title-bar"></div>
         <p class="intro-subtitle">
-          TACTICAL SUBMARINE SONAR SIMULATOR — PASSIVE TMA, BATHYMETRIC RAY TRACING &amp; ACOUSTIC INTELLIGENCE
+          TACTICAL SUBMARINE SONAR SIMULATOR: PASSIVE TMA, BATHYMETRIC RAY TRACING &amp; ACOUSTIC INTELLIGENCE.
         </p>
       </div>
 
       <!-- Right Column: Brushed-Titanium Calibration Dock & START CTA -->
       <div class="intro-col-dock">
-        <div class="intro-col-kicker">02 // CONSOLE CALIBRATION</div>
+        <div class="intro-col-kicker">CONSOLE CALIBRATION</div>
 
         <div class="intro-cal-row">
           <span class="intro-cal-label">HULL FINISH</span>
@@ -466,6 +508,7 @@
         </div>
       </div>
     </div>
+    <button id="btnIntroMotionToggle" type="button" class="intro-motion-toggle">PAUSE MOTION</button>
   </div>
 
   <!-- Vessel Lost / Hull Breach Overlay -->
