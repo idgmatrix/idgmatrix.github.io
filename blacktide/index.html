@@ -4,80 +4,55 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SSN-X BLACKTIDE | Tactical Submarine Sonar Simulator</title>
-  <script type="module" crossorigin src="/blacktide/assets/main-B6Jzs5t1.js"></script>
+  <script type="module" crossorigin src="/blacktide/assets/main-D1lio-5F.js"></script>
   <link rel="modulepreload" crossorigin href="/blacktide/assets/Beamforming-D6nTX77U.js">
   <link rel="modulepreload" crossorigin href="/blacktide/assets/vendor-three-ZBG3AgkA.js">
-  <link rel="stylesheet" crossorigin href="/blacktide/assets/main-DvpQx9np.css">
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/main-B34g46l2.css">
 </head>
 <body>
-  <!-- Overhead Submarine CIC Bulkhead Bar -->
+  <!-- Overhead Submarine CIC Bulkhead Bar (4-Zone In-Game Architecture) -->
   <header class="tactical-bar">
     <div class="bulkhead-left">
+      <!-- Zone 1: Command Menu & Active Mode/Theater Status -->
+      <button id="btnOpenMenu" class="hw-btn hw-btn-mini ctl-nav-btn" type="button" title="CIC Command Menu (Esc)">☰ MENU</button>
+
       <div class="hull-plate">
         <span class="hull-rivet"></span>
         <span class="hull-identity">SSN-X BLACKTIDE</span>
         <span class="hull-sub">AN/BQQ-X ACOUSTIC COMBAT SUITE</span>
+        <span id="hudModeBadge" class="mode-status-pill mode-patrol" title="Active Session Mode &amp; Operational Theater">FREE PATROL · EAST SEA</span>
         <span class="hull-rivet"></span>
       </div>
 
-      <!-- Quick Operational Theater Selector -->
-      <div class="hull-skin-bar" title="Select Real-World Submarine Operational Theater">
-        <span class="bar-caption">THEATER</span>
-        <select id="topTheaterSelect" class="ctrl-select" style="padding: 2px 6px; font-size: 10px; min-width: 145px;">
-          <option value="ulleung" selected>EAST SEA (ULLEUNG)</option>
-          <option value="giuk_gap">GIUK GAP (ICELAND)</option>
-          <option value="luzon_strait">LUZON STRAIT (BASHI)</option>
-        </select>
+      <!-- Zone 2: Auxiliary Console Drawer Tabs & Codex Reference -->
+      <div class="topbar-group drawer-triggers" id="drawerTriggers" role="toolbar" aria-label="Auxiliary Consoles">
+        <button id="btnDrawerAcint" data-drawer="acint" class="hw-btn hw-btn-mini ctl-drawer-tab" type="button" aria-expanded="false" title="ACINT Acoustic Fingerprint Library">ACINT</button>
+        <button id="btnDrawerUuv" data-drawer="uuv" class="hw-btn hw-btn-mini ctl-drawer-tab" type="button" aria-expanded="false" title="Dorsal UUV Bay: ROV-1 Camera &amp; AUV-1 Bistatic/Mimic">UUV</button>
+        <button id="btnDrawerMsn" data-drawer="msn" class="hw-btn hw-btn-mini ctl-drawer-tab hidden" type="button" aria-expanded="false" title="Live Mission OPORD &amp; Objective Checklist">OPORD</button>
+        <button id="btnDrawerLab" data-drawer="lab" class="hw-btn hw-btn-mini ctl-drawer-tab hidden" type="button" aria-expanded="false" title="Acoustic Lab: Environment, Targets &amp; Propagation Bypass">LAB</button>
       </div>
 
-      <!-- Quick Console Hull Finish Selector (Compact Dropdown) -->
-      <div class="hull-skin-bar" title="Switch Submarine Console Metallic Hull Design">
-        <span class="bar-caption">HULL</span>
-        <select id="topHullSelect" class="ctrl-select top-select">
-          <option value="virginia" selected>VIRGINIA</option>
-          <option value="los_angeles">688i STEEL</option>
-          <option value="akula">AKULA TEAL</option>
-          <option value="rig_for_red">RIG RED</option>
-        </select>
-      </div>
-
-      <!-- CRT Display Brightness Mode Toggle (Dual-State Rocker: CIC / DAY) -->
-      <div class="hull-skin-bar" title="Toggle All Sonar CRT Displays: CIC (Tactical Dark) / DAY (Bright Office)">
-        <button id="btnCrtBrightness" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a">
-          <span class="seg-prefix">CRT</span>
-          <span class="seg-opt seg-a">CIC</span>
-          <span class="seg-sep">/</span>
-          <span class="seg-opt seg-b">DAY</span>
-        </button>
-      </div>
-
-      <!-- Briefing / Global Atlas / Acoustic Codex / Multi Triggers -->
-      <div class="hull-skin-bar">
-        <button id="btnOpenIntro" class="hw-btn hw-btn-mini" type="button" title="Open Pre-Dive Briefing & Intro">BRIEF</button>
-        <button id="btnOpenMissions" class="hw-btn hw-btn-mini" type="button" title="Open Campaign Missions & MOD Scenarios">MISSIONS</button>
-        <button id="btnOpenAtlas" class="hw-btn hw-btn-mini" type="button" title="Open Global Ocean & Soundscape Atlas">ATLAS</button>
-        <button id="btnOpenCodex" class="hw-btn hw-btn-mini" type="button" title="Open Acoustic Discovery Codex">CODEX</button>
-        <button id="btnOpenMultiplayer" class="hw-btn hw-btn-mini" type="button" title="Online Tactical Multiplayer (Authoritative Server)">MULTI</button>
-      </div>
-
-      <!-- Slide-Out Console Drawers (On-Demand Panels) -->
-      <div class="hull-skin-bar drawer-triggers" id="drawerTriggers" title="Open Auxiliary Consoles">
-        <button id="btnDrawerAcint" data-drawer="acint" class="hw-btn hw-btn-mini" type="button" title="ACINT Acoustic Fingerprint Library">ACINT</button>
-        <button id="btnDrawerSys" data-drawer="sys" class="hw-btn hw-btn-mini" type="button" title="Console Skins, Ocean Environment & Sandbox">SYS</button>
-        <button id="btnDrawerLab" data-drawer="lab" class="hw-btn hw-btn-mini" type="button" title="Acoustic Lab: Soundscape Inspector & Propagation Bypass">LAB</button>
-        <button id="btnDrawerMsn" data-drawer="msn" class="hw-btn hw-btn-mini" type="button" title="Live Mission OPORD & Objective Checklist">MSN</button>
-        <button id="btnDrawerUuv" data-drawer="uuv" class="hw-btn hw-btn-mini" type="button" title="Dorsal UUV Bay: ROV-1 Camera & AUV-1 Bistatic/Mimic">UUV</button>
-      </div>
+      <button id="btnOpenCodex" class="hw-btn hw-btn-mini ctl-nav-btn" type="button" title="Open Acoustic Discovery Codex &amp; Field Journal">CODEX <span class="ctl-nav-glyph">↗</span></button>
     </div>
 
     <div class="tactical-status">
-      <div class="view-mode-btns" id="viewModeBtns" title="Workspace Display Layout">
-        <span class="bar-caption">LAYOUT</span>
-        <button data-view="split" class="hw-btn hw-btn-mini active">SPLIT</button>
-        <button data-view="sonar" class="hw-btn hw-btn-mini">SONAR</button>
-        <button data-view="tactical" class="hw-btn hw-btn-mini">TMA MAP</button>
+      <!-- Zone 3: Workspace Display Layout, Brightness Rocker & Settings -->
+      <div class="ctl-radio-group ctl-radio-group--compact view-mode-btns" id="viewModeBtns" role="radiogroup" aria-label="Workspace Display Layout" title="Workspace Display Layout">
+        <button type="button" role="radio" aria-checked="true" data-view="split" class="hw-btn hw-btn-mini ctl-radio-opt active">SPLIT</button>
+        <button type="button" role="radio" aria-checked="false" data-view="sonar" class="hw-btn hw-btn-mini ctl-radio-opt">SONAR</button>
+        <button type="button" role="radio" aria-checked="false" data-view="tactical" class="hw-btn hw-btn-mini ctl-radio-opt">TMA MAP</button>
       </div>
 
+      <button id="btnCrtBrightness" class="hw-btn hw-btn-mini ctl-rocker seg-toggle" type="button" data-state="a" title="Toggle All Sonar CRT Displays: CIC (Tactical Dark) / DAY (Bright Office)">
+        <span class="seg-prefix">CRT</span>
+        <span class="seg-opt seg-a">CIC</span>
+        <span class="seg-sep">/</span>
+        <span class="seg-opt seg-b">DAY</span>
+      </button>
+
+      <button id="btnOpenSettings" class="hw-btn hw-btn-mini ctl-nav-btn ctl-icon-btn" type="button" title="Console Settings (Hull Finish, CRT Palette, Voice &amp; TTS)">⚙</button>
+
+      <!-- Zone 4: Live Telemetry Readouts -->
       <div class="hud-readout-strip">
         <div class="hud-cell">
           <span class="hud-lbl">SIM</span>
@@ -137,7 +112,7 @@
             </div>
             <div class="scope-controls-group">
               <span id="bassStatus" class="scope-hint">DRAG TO STEER</span>
-              <button id="btnBassMode" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a" title="Switch Relative (Bow 000°) vs True North Bearing">
+              <button id="btnBassMode" class="hw-btn hw-btn-mini ctl-rocker seg-toggle" type="button" data-state="a" title="Switch Relative (Bow 000°) vs True North Bearing">
                 <span class="seg-prefix">BRG</span>
                 <span class="seg-opt seg-a">REL</span>
                 <span class="seg-sep">/</span>
@@ -160,13 +135,13 @@
             </div>
             <div class="scope-controls-group">
               <span class="scope-hint">PING · BIO · TRANSIENT</span>
-              <div id="broadbandCompGroup" class="seg-tri-group" title="Broadband Time Compression (Peak-Hold frames/row): 1x (~3s 60Hz) · 2x (~6s 30Hz) · 3x (~10s 20Hz) · 6x (~19s 10Hz)">
-                <button type="button" data-bb-comp="1" class="hw-btn hw-btn-mini">1x</button>
-                <button type="button" data-bb-comp="2" class="hw-btn hw-btn-mini">2x</button>
-                <button type="button" data-bb-comp="3" class="hw-btn hw-btn-mini active">3x</button>
-                <button type="button" data-bb-comp="6" class="hw-btn hw-btn-mini">6x</button>
+              <div id="broadbandCompGroup" class="ctl-radio-group ctl-radio-group--compact seg-tri-group" role="radiogroup" aria-label="Broadband Time Compression" title="Broadband Time Compression (Peak-Hold frames/row): 1x (~3s 60Hz) · 2x (~6s 30Hz) · 3x (~10s 20Hz) · 6x (~19s 10Hz)">
+                <button type="button" role="radio" aria-checked="false" data-bb-comp="1" class="hw-btn hw-btn-mini ctl-radio-opt">1x</button>
+                <button type="button" role="radio" aria-checked="false" data-bb-comp="2" class="hw-btn hw-btn-mini ctl-radio-opt">2x</button>
+                <button type="button" role="radio" aria-checked="true" data-bb-comp="3" class="hw-btn hw-btn-mini ctl-radio-opt active">3x</button>
+                <button type="button" role="radio" aria-checked="false" data-bb-comp="6" class="hw-btn hw-btn-mini ctl-radio-opt">6x</button>
               </div>
-              <button id="btnBroadbandScale" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a" title="Switch Linear (0–10 kHz) vs Logarithmic (100 Hz–10 kHz) frequency axis">
+              <button id="btnBroadbandScale" class="hw-btn hw-btn-mini ctl-rocker seg-toggle" type="button" data-state="a" title="Switch Linear (0–10 kHz) vs Logarithmic (100 Hz–10 kHz) frequency axis">
                 <span class="seg-opt seg-a">LIN</span>
                 <span class="seg-sep">/</span>
                 <span class="seg-opt seg-b">LOG</span>
@@ -188,12 +163,12 @@
             </div>
             <div class="scope-controls-group">
               <span id="lofarModeHint" class="scope-hint">AUTO TRACKING (DRAG FOR MANUAL)</span>
-              <button id="btnLofarAuto" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a" title="Toggle Automatic vs Manual Harmonic Ruler Tracking">
+              <button id="btnLofarAuto" class="hw-btn hw-btn-mini ctl-rocker seg-toggle" type="button" data-state="a" title="Toggle Automatic vs Manual Harmonic Ruler Tracking">
                 <span class="seg-opt seg-a">AUTO</span>
                 <span class="seg-sep">/</span>
                 <span class="seg-opt seg-b">MAN</span>
               </button>
-              <button id="btnLofarBand" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a" title="Switch LOFAR Narrowband Frequency Span">
+              <button id="btnLofarBand" class="hw-btn hw-btn-mini ctl-rocker seg-toggle" type="button" data-state="a" title="Switch LOFAR Narrowband Frequency Span">
                 <span class="seg-opt seg-a">500</span>
                 <span class="seg-sep">/</span>
                 <span class="seg-opt seg-b">1200Hz</span>
@@ -215,28 +190,30 @@
             <span id="tacticalMapTitle" class="scope-title-text">TACTICAL TMA ENC [BATHYMETRY &amp; PDF]</span>
           </div>
           <div class="scope-controls-group">
-            <button id="btnMap3D" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a" title="Toggle 2D Electronic Nautical Chart vs 3D Bathymetric Terrain Orbit">
+            <button id="btnMap3D" class="hw-btn hw-btn-mini ctl-rocker seg-toggle" type="button" data-state="a" title="Toggle 2D Electronic Nautical Chart vs 3D Bathymetric Terrain Orbit">
               <span class="seg-opt seg-a">2D</span>
               <span class="seg-sep">/</span>
               <span class="seg-opt seg-b">3D</span>
             </button>
-            <div id="map3DStyleGroup" class="seg-tri-group hidden" title="3D Bathymetric Terrain Rendering Style">
-              <button type="button" data-terrain-style="wire" class="hw-btn hw-btn-mini active">WIRE</button>
-              <button type="button" data-terrain-style="contour" class="hw-btn hw-btn-mini">ISO</button>
-              <button type="button" data-terrain-style="points" class="hw-btn hw-btn-mini">PTS</button>
-              <button type="button" data-terrain-style="realism" class="hw-btn hw-btn-mini" title="Realistic Underwater Seabed &amp; 3D Vessel Models">REAL</button>
+            <div id="map3DStyleGroup" class="ctl-radio-group ctl-radio-group--compact seg-tri-group hidden" role="radiogroup" aria-label="3D Bathymetric Terrain Style" title="3D Bathymetric Terrain Rendering Style">
+              <button type="button" role="radio" aria-checked="true" data-terrain-style="wire" class="hw-btn hw-btn-mini ctl-radio-opt active">WIRE</button>
+              <button type="button" role="radio" aria-checked="false" data-terrain-style="contour" class="hw-btn hw-btn-mini ctl-radio-opt">ISO</button>
+              <button type="button" role="radio" aria-checked="false" data-terrain-style="points" class="hw-btn hw-btn-mini ctl-radio-opt">PTS</button>
+              <button type="button" role="radio" aria-checked="false" data-terrain-style="realism" class="hw-btn hw-btn-mini ctl-radio-opt" title="Realistic Underwater Seabed &amp; 3D Vessel Models">REAL</button>
             </div>
-            <button id="btnMap3DModels" class="hw-btn hw-btn-mini seg-toggle hidden" type="button" data-state="a" title="Toggle Tactical Symbols vs 3D Vessel &amp; Marine Models">
+            <button id="btnMap3DModels" class="hw-btn hw-btn-mini ctl-rocker seg-toggle hidden" type="button" data-state="a" title="Toggle Tactical Symbols vs 3D Vessel &amp; Marine Models">
               <span class="seg-opt seg-a">SYM</span>
               <span class="seg-sep">/</span>
               <span class="seg-opt seg-b">MDL</span>
             </button>
-            <button id="btnMapOrient" class="hw-btn hw-btn-mini seg-toggle" type="button" data-state="a" title="Toggle North-Up vs Ownship Head-Up (000° Bow Up)">
+            <button id="btnMapOrient" class="hw-btn hw-btn-mini ctl-rocker seg-toggle" type="button" data-state="a" title="Toggle North-Up vs Ownship Head-Up (000° Bow Up)">
               <span class="seg-opt seg-a">N-UP</span>
               <span class="seg-sep">/</span>
               <span class="seg-opt seg-b">H-UP</span>
             </button>
-            <button id="btnMapCenter" class="hw-btn hw-btn-mini active" type="button" title="Lock camera onto Ownship (drag map to free-pan)">CENTER</button>
+            <button id="btnMapCenter" class="hw-btn hw-btn-mini ctl-toggle active" aria-pressed="true" type="button" title="Lock camera onto Ownship (drag map to free-pan)">
+              <span class="btn-led on" id="ledMapCenter"></span>CENTER
+            </button>
             <div class="scope-palette-picker" data-palette-for="tactical"></div>
           </div>
         </div>
@@ -339,34 +316,30 @@
     </div>
   </main>
 
-  <!-- On-Demand Right Slide-Out Drawer (ACINT Library / System & Sandbox — zero blur over scopes!) -->
+  <!-- On-Demand Right Slide-Out Drawer (ACINT / UUV / OPORD / LAB — zero blur over scopes!) -->
   <aside id="sideDrawerPanel" class="side-drawer-panel hidden" role="dialog" aria-label="Auxiliary Console Drawer">
     <div class="side-drawer-head">
-      <div class="side-drawer-tabs">
-        <button type="button" data-drawer-tab="acint" class="hw-btn hw-btn-mini">ACINT LIB</button>
-        <button type="button" data-drawer-tab="sys" class="hw-btn hw-btn-mini">SYS / ENV</button>
-        <button type="button" data-drawer-tab="lab" class="hw-btn hw-btn-mini">LAB</button>
-        <button type="button" data-drawer-tab="msn" class="hw-btn hw-btn-mini">MISSION</button>
-        <button type="button" data-drawer-tab="uuv" class="hw-btn hw-btn-mini">UUV BAY</button>
+      <div class="side-drawer-tabs" role="tablist">
+        <button type="button" data-drawer-tab="acint" aria-expanded="false" class="hw-btn hw-btn-mini ctl-drawer-tab">ACINT</button>
+        <button type="button" data-drawer-tab="uuv" aria-expanded="false" class="hw-btn hw-btn-mini ctl-drawer-tab">UUV</button>
+        <button type="button" data-drawer-tab="msn" aria-expanded="false" class="hw-btn hw-btn-mini ctl-drawer-tab hidden">OPORD</button>
+        <button type="button" data-drawer-tab="lab" aria-expanded="false" class="hw-btn hw-btn-mini ctl-drawer-tab hidden">LAB</button>
       </div>
       <span id="sideDrawerTitle" class="side-drawer-title">AUX CONSOLE</span>
-      <button id="btnCloseSideDrawer" type="button" class="hw-btn hw-btn-mini" title="Close Drawer (Esc)">✕</button>
+      <button id="btnCloseSideDrawer" type="button" class="hw-btn hw-btn-mini ctl-action" title="Close Drawer (Esc)">✕</button>
     </div>
     <div class="side-drawer-body">
       <div id="drawerPaneAcint" class="side-drawer-pane">
         <div id="libraryContainer"></div>
       </div>
-      <div id="drawerPaneSys" class="side-drawer-pane">
-        <div id="sandboxContainer"></div>
-      </div>
-      <div id="drawerPaneLab" class="side-drawer-pane">
-        <div id="labContainer"></div>
+      <div id="drawerPaneUuv" class="side-drawer-pane">
+        <div id="uuvDrawerContainer"></div>
       </div>
       <div id="drawerPaneMsn" class="side-drawer-pane">
         <div id="msnDrawerContainer"></div>
       </div>
-      <div id="drawerPaneUuv" class="side-drawer-pane">
-        <div id="uuvDrawerContainer"></div>
+      <div id="drawerPaneLab" class="side-drawer-pane">
+        <div id="labContainer"></div>
       </div>
     </div>
   </aside>
@@ -420,8 +393,8 @@
       <!-- Left Column: Visual Operational Theater Cards -->
       <div class="intro-col-theaters">
         <div class="intro-col-kicker">OPERATIONAL THEATERS</div>
-        <div class="intro-theater-list">
-          <button type="button" class="intro-theater-card active" data-intro-theater="ulleung">
+        <div class="intro-theater-list" role="radiogroup" aria-label="Operational Theater Selection">
+          <button type="button" role="radio" aria-checked="true" class="intro-theater-card active" data-intro-theater="ulleung">
             <div class="itc-head">
               <div>
                 <div class="itc-name">EAST SEA</div>
@@ -433,7 +406,7 @@
             <div class="itc-meta">SOFAR 180m · Strong Thermocline · Donghae Ridge</div>
           </button>
 
-          <button type="button" class="intro-theater-card" data-intro-theater="giuk_gap">
+          <button type="button" role="radio" aria-checked="false" class="intro-theater-card" data-intro-theater="giuk_gap">
             <div class="itc-head">
               <div>
                 <div class="itc-name">GIUK GAP</div>
@@ -445,7 +418,7 @@
             <div class="itc-meta">Subpolar Sill · Ice-Edge Acoustics · Baleen Whales</div>
           </button>
 
-          <button type="button" class="intro-theater-card" data-intro-theater="luzon_strait">
+          <button type="button" role="radio" aria-checked="false" class="intro-theater-card" data-intro-theater="luzon_strait">
             <div class="itc-head">
               <div>
                 <div class="itc-name">LUZON STRAIT</div>
@@ -457,6 +430,9 @@
             <div class="itc-meta">Tropical Duct · Snapping Shrimp · Heavy Shipping</div>
           </button>
         </div>
+        <button id="btnIntroAtlasInline" type="button" class="hw-btn hw-btn-mini ctl-nav-btn intro-atlas-link">
+          GLOBAL OCEAN ATLAS <span class="ctl-nav-glyph">↗</span>
+        </button>
       </div>
 
       <!-- Center Hero Title Over Submarine & Sonar Wavefront Artwork -->
@@ -473,36 +449,39 @@
         </p>
       </div>
 
-      <!-- Right Column: Brushed-Titanium Calibration Dock & START CTA -->
+      <!-- Right Column: Command HQ Operations & Intelligence Dock -->
       <div class="intro-col-dock">
-        <div class="intro-col-kicker">CONSOLE CALIBRATION</div>
+        <div class="intro-col-kicker">COMMAND HQ // OPERATIONS</div>
 
-        <div class="intro-cal-row">
-          <span class="intro-cal-label">HULL FINISH</span>
-          <div class="intro-hull-grid">
-            <button type="button" data-intro-hull="virginia" class="hw-btn hw-btn-mini active">VIRGINIA</button>
-            <button type="button" data-intro-hull="los_angeles" class="hw-btn hw-btn-mini">688i STEEL</button>
-            <button type="button" data-intro-hull="akula" class="hw-btn hw-btn-mini">AKULA TEAL</button>
-            <button type="button" data-intro-hull="rig_for_red" class="hw-btn hw-btn-mini">RIG RED</button>
-          </div>
+        <div class="intro-cta-stack">
+          <button id="btnIntroMissions" type="button" class="intro-multi-cta">
+            <span class="intro-multi-label">CAMPAIGN MISSIONS</span>
+            <span class="intro-cta-sub">Scripted Ops &amp; MOD Scenarios</span>
+          </button>
+
+          <button id="btnIntroStart" type="button" class="intro-start-cta">
+            <span class="intro-start-label">FREE PATROL</span>
+          </button>
+
+          <button id="btnIntroMulti" type="button" class="intro-multi-cta">
+            <span class="intro-multi-label">MULTIPLAYER OPERATIONS</span>
+            <span class="intro-cta-sub">PvP &amp; Living Ocean PvPvE</span>
+          </button>
+
+          <button id="btnIntroSandbox" type="button" class="intro-sandbox-cta">
+            <span class="intro-multi-label">ACOUSTIC SANDBOX</span>
+            <span class="intro-cta-sub">Soundscape Lab &amp; Physics Bypass</span>
+          </button>
+
+          <button id="btnIntroDrydock" type="button" class="intro-drydock-slot" disabled title="Custom Submarine Engineering Drydock — Coming in Upcoming Expansion">
+            <span>NAVAL DRYDOCK</span>
+            <span class="intro-soon-pill">SOON</span>
+          </button>
         </div>
 
         <div class="intro-cal-row">
-          <span class="intro-cal-label">DISPLAY AMBIENT</span>
-          <div class="intro-btn-row">
-            <button id="btnIntroBrightness" type="button" class="hw-btn hw-btn-mini seg-toggle" data-state="a" style="width: 100%; justify-content: center;">
-              <span class="seg-prefix">CRT</span>
-              <span class="seg-opt seg-a">CIC</span>
-              <span class="seg-sep">/</span>
-              <span class="seg-opt seg-b">DAY</span>
-            </button>
-          </div>
-          <span class="intro-cal-hint">CIC: Dark Room · DAY: Bright Office</span>
-        </div>
-
-        <div class="intro-cal-row">
-          <span class="intro-cal-label">OCEAN INTELLIGENCE</span>
-          <div class="intro-intel-grid">
+          <span class="intro-cal-label">INTELLIGENCE &amp; SYSTEM</span>
+          <div class="intro-intel-grid intro-intel-grid--4">
             <button id="btnIntroAtlas" type="button" class="intro-icon-tile">
               <span class="iit-icon">🌐</span>
               <span class="iit-lbl">ATLAS</span>
@@ -515,24 +494,16 @@
               <span class="iit-icon">📖</span>
               <span class="iit-lbl">MANUAL</span>
             </a>
+            <button id="btnIntroSettings" type="button" class="intro-icon-tile" title="Hull Finish, CRT Phosphor, Audio &amp; TTS Settings">
+              <span class="iit-icon">⚙</span>
+              <span class="iit-lbl">SETTINGS</span>
+            </button>
           </div>
         </div>
 
         <div class="intro-audio-notice">
           <span class="btn-led on"></span>
-          <span><strong>START</strong> engages 48kHz AudioWorklet DSP &amp; neural radio voice comms.</span>
-        </div>
-
-        <div class="intro-cta-stack">
-          <button id="btnIntroStart" type="button" class="intro-start-cta">
-            <span class="intro-start-label">SINGLE-PLAYER PATROL</span>
-          </button>
-          <button id="btnIntroMissions" type="button" class="intro-multi-cta">
-            <span class="intro-multi-label">CAMPAIGN MISSIONS</span>
-          </button>
-          <button id="btnIntroMulti" type="button" class="intro-multi-cta">
-            <span class="intro-multi-label">MULTIPLAYER OPERATIONS</span>
-          </button>
+          <span>Launching any sortie engages <strong>48kHz AudioWorklet DSP</strong> &amp; neural radio voice comms.</span>
         </div>
       </div>
     </div>
@@ -552,7 +523,8 @@
       <div id="vesselLostStats" class="vessel-lost-stats"></div>
       <div class="vessel-lost-actions">
         <button id="btnRetryTheater" class="intro-start-cta" type="button">RETRY THEATER</button>
-        <button id="btnLostOpenAtlas" class="hw-btn" type="button">CHANGE THEATER (ATLAS)</button>
+        <button id="btnLostOpenAtlas" class="hw-btn ctl-nav-btn" type="button">CHANGE THEATER (ATLAS) ↗</button>
+        <button id="btnLostMainMenu" class="hw-btn ctl-action" type="button">MAIN MENU</button>
       </div>
     </div>
   </div>
@@ -565,9 +537,10 @@
       <p id="patrolCompleteReason" class="vessel-lost-desc">All hostile submarines and surface combatants eliminated; airborne ASW assets departed station.</p>
       <div id="patrolCompleteStats" class="vessel-lost-stats"></div>
       <div class="vessel-lost-actions">
-        <button id="btnPatrolContinue" class="hw-btn" type="button">CONTINUE PATROL</button>
+        <button id="btnPatrolContinue" class="hw-btn ctl-action" type="button">CONTINUE PATROL</button>
         <button id="btnPatrolRetry" class="intro-start-cta" type="button">NEW SORTIE</button>
-        <button id="btnPatrolAtlas" class="hw-btn" type="button">CHANGE THEATER (ATLAS)</button>
+        <button id="btnPatrolAtlas" class="hw-btn ctl-nav-btn" type="button">CHANGE THEATER (ATLAS) ↗</button>
+        <button id="btnPatrolMainMenu" class="hw-btn ctl-action" type="button">MAIN MENU</button>
       </div>
     </div>
   </div>
@@ -576,10 +549,16 @@
   <div id="lobbyOverlay" class="lobby-modal hidden" role="dialog" aria-modal="true" aria-label="Tactical Multiplayer Lobby"></div>
 
   <!-- Campaign Mission Select & MOD Dispatch Modal -->
-  <div id="missionModal" class="lobby-modal hidden" role="dialog" aria-modal="true" aria-label="Campaign Missions & Scenario Dispatch"></div>
+  <div id="missionModal" class="lobby-modal hidden" role="dialog" aria-modal="true" aria-label="Campaign Missions &amp; Scenario Dispatch"></div>
 
   <!-- Post-Mission Tactical Debrief & Ground-Truth AAR Modal -->
   <div id="missionDebriefModal" class="lobby-modal hidden" role="dialog" aria-modal="true" aria-label="Mission Debriefing"></div>
+
+  <!-- Console Settings Modal (Hull Finish, CRT Palette, Audio & TTS) -->
+  <div id="settingsModal" class="lobby-modal hidden" role="dialog" aria-modal="true" aria-label="Console Settings"></div>
+
+  <!-- In-Game CIC Command & Pause Menu Modal -->
+  <div id="pauseMenuModal" class="lobby-modal hidden" role="dialog" aria-modal="true" aria-label="Command Menu"></div>
 
 </body>
 </html>
