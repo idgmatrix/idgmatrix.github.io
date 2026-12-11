@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SSN-X BLACKTIDE | Tactical Submarine Sonar Simulator</title>
-  <script type="module" crossorigin src="/blacktide/assets/main-DDmdfGoe.js"></script>
+  <script type="module" crossorigin src="/blacktide/assets/main-ipiWNTb-.js"></script>
   <link rel="modulepreload" crossorigin href="/blacktide/assets/Beamforming-kRbG7rBf.js">
   <link rel="modulepreload" crossorigin href="/blacktide/assets/vendor-three-BjWYWAGF.js">
-  <link rel="stylesheet" crossorigin href="/blacktide/assets/main-DycGhcia.css">
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/main-D1l0Xocp.css">
 </head>
 <body>
   <!-- Overhead Submarine CIC Bulkhead Bar -->
@@ -54,6 +54,7 @@
       <!-- Briefing / Global Atlas / Acoustic Codex / Multi Triggers -->
       <div class="hull-skin-bar">
         <button id="btnOpenIntro" class="hw-btn hw-btn-mini" type="button" title="Open Pre-Dive Briefing & Intro">BRIEF</button>
+        <button id="btnOpenMissions" class="hw-btn hw-btn-mini" type="button" title="Open Campaign Missions & MOD Scenarios">MISSIONS</button>
         <button id="btnOpenAtlas" class="hw-btn hw-btn-mini" type="button" title="Open Global Ocean & Soundscape Atlas">ATLAS</button>
         <button id="btnOpenCodex" class="hw-btn hw-btn-mini" type="button" title="Open Acoustic Discovery Codex">CODEX</button>
         <button id="btnOpenMultiplayer" class="hw-btn hw-btn-mini" type="button" title="Online Tactical Multiplayer (Authoritative Server)">MULTI</button>
@@ -64,6 +65,7 @@
         <button id="btnDrawerAcint" data-drawer="acint" class="hw-btn hw-btn-mini" type="button" title="ACINT Acoustic Fingerprint Library">ACINT</button>
         <button id="btnDrawerSys" data-drawer="sys" class="hw-btn hw-btn-mini" type="button" title="Console Skins, Ocean Environment & Sandbox">SYS</button>
         <button id="btnDrawerLab" data-drawer="lab" class="hw-btn hw-btn-mini" type="button" title="Acoustic Lab: Soundscape Inspector & Propagation Bypass">LAB</button>
+        <button id="btnDrawerMsn" data-drawer="msn" class="hw-btn hw-btn-mini" type="button" title="Live Mission OPORD & Objective Checklist">MSN</button>
       </div>
     </div>
 
@@ -116,6 +118,9 @@
       <button id="btnSpectateLobby" class="hw-btn hw-btn-mini" type="button">LOBBY</button>
     </div>
   </div>
+
+  <!-- Active Campaign Mission Status Banner -->
+  <div id="missionBanner" class="mission-banner hidden" role="region" aria-label="Active Mission Status"></div>
 
   <!-- Main Submarine CIC Rack Layout -->
   <main class="app-container">
@@ -340,6 +345,7 @@
         <button type="button" data-drawer-tab="acint" class="hw-btn hw-btn-mini">ACINT LIB</button>
         <button type="button" data-drawer-tab="sys" class="hw-btn hw-btn-mini">SYS / ENV</button>
         <button type="button" data-drawer-tab="lab" class="hw-btn hw-btn-mini">LAB</button>
+        <button type="button" data-drawer-tab="msn" class="hw-btn hw-btn-mini">MISSION</button>
       </div>
       <span id="sideDrawerTitle" class="side-drawer-title">AUX CONSOLE</span>
       <button id="btnCloseSideDrawer" type="button" class="hw-btn hw-btn-mini" title="Close Drawer (Esc)">✕</button>
@@ -353,6 +359,9 @@
       </div>
       <div id="drawerPaneLab" class="side-drawer-pane">
         <div id="labContainer"></div>
+      </div>
+      <div id="drawerPaneMsn" class="side-drawer-pane">
+        <div id="msnDrawerContainer"></div>
       </div>
     </div>
   </aside>
@@ -513,6 +522,9 @@
           <button id="btnIntroStart" type="button" class="intro-start-cta">
             <span class="intro-start-label">SINGLE-PLAYER PATROL</span>
           </button>
+          <button id="btnIntroMissions" type="button" class="intro-multi-cta">
+            <span class="intro-multi-label">CAMPAIGN MISSIONS</span>
+          </button>
           <button id="btnIntroMulti" type="button" class="intro-multi-cta">
             <span class="intro-multi-label">MULTIPLAYER OPERATIONS</span>
           </button>
@@ -542,6 +554,12 @@
 
   <!-- Authoritative Multiplayer Lobby / Match Result Overlay -->
   <div id="lobbyOverlay" class="lobby-modal hidden" role="dialog" aria-modal="true" aria-label="Tactical Multiplayer Lobby"></div>
+
+  <!-- Campaign Mission Select & MOD Dispatch Modal -->
+  <div id="missionModal" class="lobby-modal hidden" role="dialog" aria-modal="true" aria-label="Campaign Missions & Scenario Dispatch"></div>
+
+  <!-- Post-Mission Tactical Debrief & Ground-Truth AAR Modal -->
+  <div id="missionDebriefModal" class="lobby-modal hidden" role="dialog" aria-modal="true" aria-label="Mission Debriefing"></div>
 
 </body>
 </html>
