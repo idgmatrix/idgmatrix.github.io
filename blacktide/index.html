@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SSN-X BLACKTIDE | Tactical Submarine Sonar Simulator</title>
-  <script type="module" crossorigin src="/blacktide/assets/main-ipiWNTb-.js"></script>
-  <link rel="modulepreload" crossorigin href="/blacktide/assets/Beamforming-kRbG7rBf.js">
-  <link rel="modulepreload" crossorigin href="/blacktide/assets/vendor-three-BjWYWAGF.js">
-  <link rel="stylesheet" crossorigin href="/blacktide/assets/main-D1l0Xocp.css">
+  <script type="module" crossorigin src="/blacktide/assets/main-BsSNrcAi.js"></script>
+  <link rel="modulepreload" crossorigin href="/blacktide/assets/Beamforming-D6nTX77U.js">
+  <link rel="modulepreload" crossorigin href="/blacktide/assets/vendor-three-ZBG3AgkA.js">
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/main-BtcLndqD.css">
 </head>
 <body>
   <!-- Overhead Submarine CIC Bulkhead Bar -->
@@ -66,6 +66,7 @@
         <button id="btnDrawerSys" data-drawer="sys" class="hw-btn hw-btn-mini" type="button" title="Console Skins, Ocean Environment & Sandbox">SYS</button>
         <button id="btnDrawerLab" data-drawer="lab" class="hw-btn hw-btn-mini" type="button" title="Acoustic Lab: Soundscape Inspector & Propagation Bypass">LAB</button>
         <button id="btnDrawerMsn" data-drawer="msn" class="hw-btn hw-btn-mini" type="button" title="Live Mission OPORD & Objective Checklist">MSN</button>
+        <button id="btnDrawerUuv" data-drawer="uuv" class="hw-btn hw-btn-mini" type="button" title="Dorsal UUV Bay: ROV-1 Camera & AUV-1 Bistatic/Mimic">UUV</button>
       </div>
     </div>
 
@@ -346,6 +347,7 @@
         <button type="button" data-drawer-tab="sys" class="hw-btn hw-btn-mini">SYS / ENV</button>
         <button type="button" data-drawer-tab="lab" class="hw-btn hw-btn-mini">LAB</button>
         <button type="button" data-drawer-tab="msn" class="hw-btn hw-btn-mini">MISSION</button>
+        <button type="button" data-drawer-tab="uuv" class="hw-btn hw-btn-mini">UUV BAY</button>
       </div>
       <span id="sideDrawerTitle" class="side-drawer-title">AUX CONSOLE</span>
       <button id="btnCloseSideDrawer" type="button" class="hw-btn hw-btn-mini" title="Close Drawer (Esc)">✕</button>
@@ -362,6 +364,9 @@
       </div>
       <div id="drawerPaneMsn" class="side-drawer-pane">
         <div id="msnDrawerContainer"></div>
+      </div>
+      <div id="drawerPaneUuv" class="side-drawer-pane">
+        <div id="uuvDrawerContainer"></div>
       </div>
     </div>
   </aside>
