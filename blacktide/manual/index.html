@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NWP-X-01 | SSN-X BLACKTIDE 잠수함 음향·소나 기술교범</title>
-  <script type="module" crossorigin src="/blacktide/assets/manual-HICYfCFB.js"></script>
+  <script type="module" crossorigin src="/blacktide/assets/manual-BWcwnZEN.js"></script>
   <link rel="modulepreload" crossorigin href="/blacktide/assets/Beamforming-kRbG7rBf.js">
-  <link rel="stylesheet" crossorigin href="/blacktide/assets/manual-Ds-a1wGL.css">
+  <link rel="modulepreload" crossorigin href="/blacktide/assets/vendor-three-BjWYWAGF.js">
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/manual-BP_l_3XB.css">
 </head>
 <body>
   <header class="manual-topbar">
@@ -22,7 +23,7 @@
     </div>
     <div class="topbar-right">
       <div class="theme-switcher" role="group" aria-label="문서 테마 전환">
-        <button id="btnThemeCic" class="top-btn active" type="button" data-theme-val="cic">CIC DARK</button>
+        <button id="btnThemeCic" class="top-btn active" type="button" data-theme-val="cic">CIC BLUEPRINT</button>
         <button id="btnThemePaper" class="top-btn" type="button" data-theme-val="paper">DOC PAPER</button>
       </div>
       <a class="top-btn top-btn-accent" href="../" title="잠수함 시뮬레이터 브리지로 돌아가기">
@@ -109,6 +110,7 @@
           나의 존재를 숨기며, 어뢰를 유도하는 유일한 감각이다. 이 교범은 종이 매뉴얼의 정적인 도표 대신
           <strong>시뮬레이터의 실제 물리 엔진을 실시간으로 조작</strong>하며 해양 음향의 핵심 법칙을 체득하도록 설계되었다.
         </p>
+        <div id="heroPipeline" class="hero-pipeline-mount"></div>
       </section>
 
       <!-- SECTION 1.1 -->
@@ -129,6 +131,8 @@
           <span class="formula-note">음파는 항상 음속이 <strong>느린 쪽</strong>을 향해 휘어진다.</span>
         </div>
 
+        <div id="miniSnellLab" class="lab-mount"></div>
+
         <ul class="concept-list">
           <li>
             <strong>표층 덕트 (Surface Duct):</strong> 바람에 의해 수온이 균일하게 섞인 표층(수온약층 위)에서는 깊이 내려갈수록 수압이 커져 음속이 미세하게 빨라진다. 따라서 음파가 위로 휘고 해수면에 반사되며 갇혀 먼 거리까지 전파된다.
@@ -143,6 +147,8 @@
             <strong>오후 효과 (Afternoon Effect):</strong> 낮 동안 태양열로 표층 수온이 1~3°C 데워지면 수표면 바로 아래의 음속이 높아져 음파가 모두 아래로 꺾인다. 결과적으로 표층 덕트가 붕괴하고 수상함 소나의 표층 탐지 거리가 급감한다.
           </li>
         </ul>
+
+        <div id="diagSsp" class="diagram-mount"></div>
 
         <div class="callout-grid">
           <div class="callout-box tactical">
@@ -184,6 +190,8 @@
           한편, 바다는 결코 조용하지 않다. <strong>Wenz (1962) 배경소음 곡선</strong>은 주파수 대역별로 지배적인 자연·인공 소음을 정의한다:
           20 Hz 이하는 해류 난류, <strong>20~300 Hz는 원거리 상선 통항</strong>, <strong>300 Hz~20 kHz는 해면 풍랑과 파도</strong>, 그 이상은 분자 열잡음이 지배한다.
         </p>
+
+        <div id="diagWenzSpreading" class="diagram-mount"></div>
 
         <div class="callout-grid">
           <div class="callout-box tactical">
@@ -279,6 +287,8 @@
           게다가 함수(Bow)에서 날린 핑이 적에게 도달하는 시간은 <code>t = R/c</code>이지만, 반사파가 돌아오는 시간은 <code>t = 2R/c</code>이다.
         </p>
 
+        <div id="diagSonarEq" class="diagram-mount"></div>
+
         <div id="labActiveDilemma" class="lab-mount"></div>
       </article>
 
@@ -304,6 +314,8 @@
             <strong>캐비테이션 (Cavitation):</strong> 프로펠러 날개 끝의 압력이 증기압 이하로 떨어져 기포가 생겼다 터지며 쏟아내는 요란한 광대역 굉음이다. 수심이 깊어질수록 수압(Hydrostatic Pressure)이 높아져 캐비테이션 임계 속력(RPM)이 올라간다.
           </li>
         </ul>
+
+        <div id="diagSignature" class="diagram-mount"></div>
 
         <div class="callout-box ingame">
           <div class="callout-title">[게임 내 대응] 500m 심도에서도 속력을 조절하라</div>
