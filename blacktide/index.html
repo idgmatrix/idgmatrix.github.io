@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SSN-X BLACKTIDE | Tactical Submarine Sonar Simulator</title>
-  <script type="module" crossorigin src="/blacktide/assets/main-p79P4QQG.js"></script>
+  <script type="module" crossorigin src="/blacktide/assets/main-B6Jzs5t1.js"></script>
   <link rel="modulepreload" crossorigin href="/blacktide/assets/Beamforming-D6nTX77U.js">
   <link rel="modulepreload" crossorigin href="/blacktide/assets/vendor-three-ZBG3AgkA.js">
-  <link rel="stylesheet" crossorigin href="/blacktide/assets/main-CmgawiJu.css">
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/main-DvpQx9np.css">
 </head>
 <body>
   <!-- Overhead Submarine CIC Bulkhead Bar -->
@@ -553,6 +553,21 @@
       <div class="vessel-lost-actions">
         <button id="btnRetryTheater" class="intro-start-cta" type="button">RETRY THEATER</button>
         <button id="btnLostOpenAtlas" class="hw-btn" type="button">CHANGE THEATER (ATLAS)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sandbox Free-Patrol Completion Overlay -->
+  <div id="patrolCompleteModal" class="vessel-lost-modal hidden" role="dialog" aria-modal="true" aria-label="Patrol Complete">
+    <div class="vessel-lost-card patrol-complete">
+      <div class="vessel-lost-badge">SECTOR SECURED // ALL THREATS NEUTRALIZED</div>
+      <h2 class="vessel-lost-title">PATROL COMPLETE — WATERS CLEAR</h2>
+      <p id="patrolCompleteReason" class="vessel-lost-desc">All hostile submarines and surface combatants eliminated; airborne ASW assets departed station.</p>
+      <div id="patrolCompleteStats" class="vessel-lost-stats"></div>
+      <div class="vessel-lost-actions">
+        <button id="btnPatrolContinue" class="hw-btn" type="button">CONTINUE PATROL</button>
+        <button id="btnPatrolRetry" class="intro-start-cta" type="button">NEW SORTIE</button>
+        <button id="btnPatrolAtlas" class="hw-btn" type="button">CHANGE THEATER (ATLAS)</button>
       </div>
     </div>
   </div>
