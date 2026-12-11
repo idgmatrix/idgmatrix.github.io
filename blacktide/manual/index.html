@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko" data-manual-theme="cic">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NWP-X-01 | SSN-X BLACKTIDE 잠수함 음향·소나 기술교범</title>
+  <script type="module" crossorigin src="/blacktide/assets/manual-HICYfCFB.js"></script>
+  <link rel="modulepreload" crossorigin href="/blacktide/assets/Beamforming-kRbG7rBf.js">
+  <link rel="stylesheet" crossorigin href="/blacktide/assets/manual-Ds-a1wGL.css">
+</head>
+<body>
+  <header class="manual-topbar">
+    <div class="topbar-left">
+      <button id="btnMobileNav" class="top-btn mobile-only" type="button" aria-label="목차 열기" aria-expanded="false">
+        ☰ 목차
+      </button>
+      <div class="doc-plate">
+        <span class="doc-badge">NWP-X-01</span>
+        <span class="doc-title-bar">SSN-X BLACKTIDE // AN/BQQ-X 기술교범</span>
+        <span class="doc-status-pill">CH.01 DRAFT</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="theme-switcher" role="group" aria-label="문서 테마 전환">
+        <button id="btnThemeCic" class="top-btn active" type="button" data-theme-val="cic">CIC DARK</button>
+        <button id="btnThemePaper" class="top-btn" type="button" data-theme-val="paper">DOC PAPER</button>
+      </div>
+      <a class="top-btn top-btn-accent" href="../" title="잠수함 시뮬레이터 브리지로 돌아가기">
+        ← 시뮬레이터 실행
+      </a>
+    </div>
+  </header>
+
+  <div class="manual-layout">
+    <aside id="manualSidebar" class="manual-sidebar" aria-label="기술교범 목차">
+      <div class="sidebar-group">
+        <div class="sidebar-kicker">DOCTRINE VOLUMES</div>
+        <ul class="chapter-list">
+          <li class="chapter-item active">
+            <span class="chap-num">CH.01</span>
+            <span class="chap-name">소나 &amp; 해양 음향 전파</span>
+          </li>
+          <li class="chapter-item planned" title="후속 편찬 예정">
+            <span class="chap-num">CH.02</span>
+            <span class="chap-name">수동 스코프 판독 (BASS/LOFAR/DEMON)</span>
+            <span class="chap-tag">예정</span>
+          </li>
+          <li class="chapter-item planned" title="후속 편찬 예정">
+            <span class="chap-num">CH.03</span>
+            <span class="chap-name">패시브 TMA 기하학</span>
+            <span class="chap-tag">예정</span>
+          </li>
+          <li class="chapter-item planned" title="후속 편찬 예정">
+            <span class="chap-num">CH.04</span>
+            <span class="chap-name">어뢰 교전 및 기만 전술</span>
+            <span class="chap-tag">예정</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-kicker">CH.01 SECTIONS</div>
+        <nav class="section-nav">
+          <a class="sec-link active" href="#sec-ssp" data-sec="sec-ssp">
+            <span class="sec-idx">1.1</span>
+            <span>음속 단면(SSP)과 음선 굴절</span>
+          </a>
+          <a class="sec-link" href="#sec-wenz" data-sec="sec-wenz">
+            <span class="sec-idx">1.2</span>
+            <span>전달 손실(TL)과 Wenz 배경소음</span>
+          </a>
+          <a class="sec-link" href="#sec-arrays" data-sec="sec-arrays">
+            <span class="sec-idx">1.3</span>
+            <span>잠수함 3대 소나 배열 구조</span>
+          </a>
+          <a class="sec-link" href="#sec-active" data-sec="sec-active">
+            <span class="sec-idx">1.4</span>
+            <span>능동 소나 역탐지 딜레마</span>
+          </a>
+          <a class="sec-link" href="#sec-signature" data-sec="sec-signature">
+            <span class="sec-idx">1.5</span>
+            <span>LOFAR · DEMON · 캐비테이션</span>
+          </a>
+          <a class="sec-link" href="#sec-check" data-sec="sec-check">
+            <span class="sec-idx">1.6</span>
+            <span>실전 전술 점검 (Quiz)</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer-note">
+        <div class="sf-title">ENGINE-LINKED LABS</div>
+        <p>이 교범의 모든 음속·음선·감쇠·빔포밍 위젯은 <strong>SSN-X BLACKTIDE</strong>의 실제 물리 연산 모듈을 직접 구동합니다.</p>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <main class="manual-article">
+      <section class="manual-hero">
+        <div class="hero-meta-row">
+          <span>DOC ID: NWP-BQQ-01</span>
+          <span>CLASSIFICATION: TACTICAL TRAINING</span>
+          <span>PHYSICS ENGINE: LIVE LINKED</span>
+        </div>
+        <h1>제1장. 소나 &amp; 해양 음향 전파</h1>
+        <p class="hero-lead">
+          수중에서 빛과 레이더는 수십 미터도 나아가지 못한다. 오직 <strong>소리(음파)</strong>만이 수십 킬로미터 밖의 적을 보고,
+          나의 존재를 숨기며, 어뢰를 유도하는 유일한 감각이다. 이 교범은 종이 매뉴얼의 정적인 도표 대신
+          <strong>시뮬레이터의 실제 물리 엔진을 실시간으로 조작</strong>하며 해양 음향의 핵심 법칙을 체득하도록 설계되었다.
+        </p>
+      </section>
+
+      <!-- SECTION 1.1 -->
+      <article id="sec-ssp" class="doc-section">
+        <div class="section-header">
+          <span class="section-num">SECTION 1.1</span>
+          <h2>음속 단면(SSP)과 음선 굴절 — 바다는 투명하지 않다</h2>
+        </div>
+
+        <p>
+          바닷속 음속 <code>c</code>는 일정하지 않다. 수온(<code>T</code>), 염분(<code>S</code>), 수압/심도(<code>D</code>)에 따라 시시각각 변하며,
+          본 시뮬레이터는 <strong>Mackenzie (1981) 9항 수중음속 공식</strong>을 사용한다. 대체로 수온이 1°C 내려가면 음속이 약 4 m/s 느려지고,
+          수심이 100 m 깊어질 때마다 수압 때문에 음속이 약 1.6 m/s 빨라진다.
+        </p>
+
+        <div class="formula-block">
+          <code>스넬의 법칙 (Snell's Law): cos(θ(z)) / c(z) = 상수</code>
+          <span class="formula-note">음파는 항상 음속이 <strong>느린 쪽</strong>을 향해 휘어진다.</span>
+        </div>
+
+        <ul class="concept-list">
+          <li>
+            <strong>표층 덕트 (Surface Duct):</strong> 바람에 의해 수온이 균일하게 섞인 표층(수온약층 위)에서는 깊이 내려갈수록 수압이 커져 음속이 미세하게 빨라진다. 따라서 음파가 위로 휘고 해수면에 반사되며 갇혀 먼 거리까지 전파된다.
+          </li>
+          <li>
+            <strong>수온약층 (Thermocline) &amp; 음영 구역 (Shadow Zone):</strong> 표층 아래로 수온이 급락하는 구간에서는 음속이 가파르게 떨어진다. 얕은 곳에서 출발한 음파는 아래로 급격히 꺾여 내려가고, 수온약층 바로 아래 일정 거리 바깥에는 음파가 닿지 않는 <strong>음향 사각지대(Shadow Zone)</strong>가 형성된다.
+          </li>
+          <li>
+            <strong>SOFAR 채널 (Deep Sound Channel):</strong> 수온 하강이 끝난 심해에서 수압 효과가 역전되면서 음속이 <strong>최솟값</strong>을 찍는 축(Axis)이 생긴다. 이 축 부근에 갇힌 음파는 해수면·해저에 부딪히지 않고 위아래로 완만히 S자를 그리며 수십 km 밖까지 거의 손실 없이 전파된다.
+          </li>
+          <li>
+            <strong>오후 효과 (Afternoon Effect):</strong> 낮 동안 태양열로 표층 수온이 1~3°C 데워지면 수표면 바로 아래의 음속이 높아져 음파가 모두 아래로 꺾인다. 결과적으로 표층 덕트가 붕괴하고 수상함 소나의 표층 탐지 거리가 급감한다.
+          </li>
+        </ul>
+
+        <div class="callout-grid">
+          <div class="callout-box tactical">
+            <div class="callout-title">[전술 요약] 수온약층을 방패로 쓰라</div>
+            <p>적 구축함이나 헬기(디핑 소나 미투입 시)가 수온약층 위에 있다면, 자함은 <strong>수온약층 바로 아래</strong>로 잠항함으로써 18~30 dB에 달하는 Shadow Zone 감쇠 장벽 뒤에 숨을 수 있다. 반대로 적 잠수함을 멀리서 탐지하려면 <strong>SOFAR 축 깊이</strong>에 들어가는 것이 유리하다.</p>
+          </div>
+          <div class="callout-box ingame">
+            <div class="callout-title">[게임 내 대응] RAYTRACE 스코프 &amp; DUCT HUD</div>
+            <p>우측 브리지 상단의 <code>DUCT</code> 표시기와 <code>RAYTRACE</code> 스코프는 현재 조향 방위의 실제 해저 지형과 수온약층에 따른 음선 궤적을 보여준다. 아래 실험실에서 적 잠수함을 드래그해 은폐와 SOFAR 포획을 직접 확인해 보자.</p>
+          </div>
+        </div>
+
+        <div id="labSspRay" class="lab-mount"></div>
+      </article>
+
+      <!-- SECTION 1.2 -->
+      <article id="sec-wenz" class="doc-section">
+        <div class="section-header">
+          <span class="section-num">SECTION 1.2</span>
+          <h2>전달 손실(TL), 주파수 흡수 및 Wenz 배경소음</h2>
+        </div>
+
+        <p>
+          표적이 낸 소리가 우리 소나에 도달할 때까지 얼마나 약해지는지를 <strong>전달 손실(Transmission Loss, TL)</strong>이라 한다.
+          전달 손실은 거리에 따른 기하학적 확산과 해수 화학 흡수 두 가지의 합으로 결정된다.
+        </p>
+
+        <div class="formula-block">
+          <code>TL(R, f) = 20·log₁₀(R_t) + 10·log₁₀(R / R_t) + α(f) · (R / 1000) + ShadowPenalty</code>
+          <span class="formula-note">근거리 구면 확산(20 log R) → 도파관 원통 확산(10 log R) 전환 + Ainslie-McColm (1998) 붕산/황산마그네슘 화학 흡수 α(f)</span>
+        </div>
+
+        <p>
+          핵심은 <strong>주파수가 높을수록 바닷물에 급격히 흡수된다</strong>는 점이다. 100 Hz 미만의 저주파는 수십 km를 날아가도 화학 흡수가 0.01 dB/km도 되지 않지만,
+          수 kHz 이상의 고주파(능동 소나, 프로펠러 캐비테이션, 딱총새우 잡음)는 거리가 조금만 멀어져도 급속히 사라진다.
+        </p>
+
+        <p>
+          한편, 바다는 결코 조용하지 않다. <strong>Wenz (1962) 배경소음 곡선</strong>은 주파수 대역별로 지배적인 자연·인공 소음을 정의한다:
+          20 Hz 이하는 해류 난류, <strong>20~300 Hz는 원거리 상선 통항</strong>, <strong>300 Hz~20 kHz는 해면 풍랑과 파도</strong>, 그 이상은 분자 열잡음이 지배한다.
+        </p>
+
+        <div class="callout-grid">
+          <div class="callout-box tactical">
+            <div class="callout-title">[전술 요약] 장거리 LOFAR vs 근거리 고주파</div>
+            <p>10 km 이상 떨어진 적을 처음 잡는 것은 대개 저주파(LOFAR) 토널이다. 반대로 거친 폭풍(풍속 25 kts+)이나 혼잡한 상선 항로에서는 배경 소음(NL) 자체가 10~15 dB 치솟아 은밀한 적이 소음 장막 속에 묻히기 쉽다.</p>
+          </div>
+          <div class="callout-box ingame">
+            <div class="callout-title">[게임 내 대응] LAB 믹서 &amp; 광대역 스펙트럼</div>
+            <p>게임 내 <code>BROADBAND</code> 스코프와 <code>LAB</code> 드로어의 Wenz/Shrimp 격리 스위치는 바로 이 대역별 소음 기여도를 실시간으로 체감할 수 있게 해준다.</p>
+          </div>
+        </div>
+
+        <div id="labWenzAbsorption" class="lab-mount"></div>
+      </article>
+
+      <!-- SECTION 1.3 -->
+      <article id="sec-arrays" class="doc-section">
+        <div class="section-header">
+          <span class="section-num">SECTION 1.3</span>
+          <h2>잠수함 3대 소나 배열 — 함수(Bow)·측면(Flank)·예인(Towed)</h2>
+        </div>
+
+        <p>
+          현대 공격원잠(SSN)은 하나의 소나만 쓰지 않는다. 주파수 대역, 시야(Baffle), 거리 측정 능력, 기동 제약이 서로 다른
+          <strong>3개의 배열(Array)</strong>을 상황에 맞게 전환하며 운용한다.
+        </p>
+
+        <div class="array-summary-table-wrap">
+          <table class="tech-table">
+            <thead>
+              <tr>
+                <th>배열</th>
+                <th>주력 대역</th>
+                <th>사각지대 (Blind)</th>
+                <th>핵심 장단점</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>함수 구형 (Bow 8.4m)</strong></td>
+                <td>중·고주파 (250–3500 Hz)</td>
+                <td>선미 배플 (150°–210°)</td>
+                <td>전방 3D 빔포밍 및 능동 핑 송수신. 후방은 자함 추진기 소음에 가림.</td>
+              </tr>
+              <tr>
+                <td><strong>측면 배열 (Flank 40m)</strong></td>
+                <td>광대역 (80–1200 Hz)</td>
+                <td>함수·선미 Endfire (±28°)</td>
+                <td>3분할 서브어레이의 파면 곡률(WCR)로 변침 없이 즉시 수동 거리 측정 가능.</td>
+              </tr>
+              <tr>
+                <td><strong>예인 배열 (Towed Triplet)</strong></td>
+                <td>극저주파 (10–600 Hz)</td>
+                <td>선체 소음 회피 (전방위)</td>
+                <td>최장거리 LOFAR 탐지. 좌우 모호성 존재하며 8 kts 초과 시 Triplet 억제 급락.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout-box tactical">
+          <div class="callout-title">[전술 요약] Clear the Baffles &amp; 8노트 법칙</div>
+          <p>
+            함수 소나만 믿고 일직선으로 항해하면 선미(180° 부근) 뒤로 바짝 붙은 적을 놓치기 쉽다. 주기적으로 좌우 변침해 후방을 살피거나(<em>Clear the Baffles</em>),
+            예인 배열(Towed Array)을 전개해야 한다. 단, 예인 배열의 3원소 카디오이드(Triplet Cardioid) 좌우 모호성 제거 기능은 <strong>자함 속력 8 kts 이하</strong>에서만 정상 작동하며, 고속 항해 시 유령 표적(Mirror Ghost)이 다시 떠오른다.
+          </p>
+        </div>
+
+        <div id="labSonarArray" class="lab-mount"></div>
+      </article>
+
+      <!-- SECTION 1.4 -->
+      <article id="sec-active" class="doc-section">
+        <div class="section-header">
+          <span class="section-num">SECTION 1.4</span>
+          <h2>소나 방정식과 능동 소나 역탐지 딜레마</h2>
+        </div>
+
+        <p>
+          수동 소나가 적의 소리를 엿듣는 방식이라면, <strong>능동 소나(Active Ping, 3.5 kHz)</strong>는 수중에 강력한 232 dB 음향 섬광을 터뜨려 반사파를 받는 방식이다.
+          즉시 거리와 도플러 속도를 알 수 있지만, 잠수함 전술에서는 치명적인 비대칭성이 작동한다.
+        </p>
+
+        <div class="formula-block">
+          <code>아군 에코 신호초과(SE_echo) = SL - 2·TL + TS(자세각) - (NL - DI_bow) - DT</code>
+          <code>적군 역탐지(SE_intercept) = SL - 1·TL - (NL - DI_enemy) - DT_intercept</code>
+          <span class="formula-note">아군 반사파는 <strong>왕복(2×TL)</strong>을 견뎌야 하고 표적 반사강도(TS) 손실까지 입지만, 적군은 <strong>편도(1×TL)</strong>만으로 핑을 듣는다!</span>
+        </div>
+
+        <p>
+          이 <code>2×TL</code> vs <code>1×TL</code> 격차 때문에, 아군 소나 화면에 에코가 전혀 뜨지 않는 12~16 km 거리에서도
+          적 잠수함과 수상함의 음향 감청기에는 <strong>"어느 방위에서 누군가 핑을 쏘았다"</strong>는 경보가 또렷하게 찍힌다.
+          게다가 함수(Bow)에서 날린 핑이 적에게 도달하는 시간은 <code>t = R/c</code>이지만, 반사파가 돌아오는 시간은 <code>t = 2R/c</code>이다.
+        </p>
+
+        <div id="labActiveDilemma" class="lab-mount"></div>
+      </article>
+
+      <!-- SECTION 1.5 -->
+      <article id="sec-signature" class="doc-section">
+        <div class="section-header">
+          <span class="section-num">SECTION 1.5</span>
+          <h2>음향 지문 — LOFAR 토널, DEMON 블레이드 변조, 캐비테이션</h2>
+        </div>
+
+        <p>
+          소나병은 단순히 "저쪽에 배가 있다"를 넘어 <strong>"저 소리는 5엽 프로펠러를 단 구축함이 145 RPM으로 돌며 캐비테이션을 일으키는 소리"</strong>까지 읽어낸다.
+        </p>
+
+        <ul class="concept-list">
+          <li>
+            <strong>LOFAR (Low Frequency Analysis and Recording):</strong> 협대역 FFT로 50/60 Hz 함내 발전기 주파수, 기어박스·펌프 고유 진동수(Tonal)를 수직선으로 추적한다. 표적이 변속해도 발전기 토널(예: 60 Hz)은 고정되고, 추진계 토널은 RPM에 비례해 이동한다.
+          </li>
+          <li>
+            <strong>DEMON (Detection of Envelope Modulation on Noise):</strong> 고속 추진기가 물을 가를 때 생기는 광대역 소음의 포락선(Envelope) 리듬을 복조한다. 가장 낮은 피크가 <strong>축 회전수(SR = RPM / 60)</strong>이며, 그 정수배 위치에 <strong>블레이드 통과 주파수(BPF = SR × 날개 수)</strong>가 솟는다. 두 주파수를 나누면 <code>블레이드 수 = BPF / SR</code>를 즉시 산출할 수 있다.
+          </li>
+          <li>
+            <strong>캐비테이션 (Cavitation):</strong> 프로펠러 날개 끝의 압력이 증기압 이하로 떨어져 기포가 생겼다 터지며 쏟아내는 요란한 광대역 굉음이다. 수심이 깊어질수록 수압(Hydrostatic Pressure)이 높아져 캐비테이션 임계 속력(RPM)이 올라간다.
+          </li>
+        </ul>
+
+        <div class="callout-box ingame">
+          <div class="callout-title">[게임 내 대응] 500m 심도에서도 속력을 조절하라</div>
+          <p>교전 중 급선회나 회피 기동이 필요할 때, 얕은 심도(30~50 m)에서 고속으로 달리는 것보다 <strong>심도를 200 m 이상 깊게 내려</strong> 수압으로 캐비테이션을 억제하는 것이 훨씬 은밀하다. 아래 음향 합성 실험실에서 직접 소리를 들어보며 차이를 확인하자.</p>
+        </div>
+
+        <div id="labSignatureAudio" class="lab-mount"></div>
+      </article>
+
+      <!-- SECTION 1.6 -->
+      <article id="sec-check" class="doc-section">
+        <div class="section-header">
+          <span class="section-num">SECTION 1.6</span>
+          <h2>실전 전술 점검 — Tactical Readiness Check</h2>
+        </div>
+        <p>
+          지금까지 실험실에서 확인한 4가지 핵심 음향 원리를 간단한 시나리오 문항으로 점검해 보자.
+        </p>
+        <div id="labTacticalCheck" class="lab-mount"></div>
+      </article>
+
+      <footer class="manual-footer">
+        <div>
+          <strong>SSN-X BLACKTIDE // NWP-X-01 CHAPTER 01</strong>
+          <span>해양 음향 물리 엔진(SSP · RayTracing · TransmissionLoss · Beamforming · WenzNoise) 실시간 연동 교범</span>
+        </div>
+        <a class="top-btn top-btn-accent" href="../">브리지로 복귀하여 실전 투입 →</a>
+      </footer>
+    </main>
+  </div>
+
+</body>
+</html>
